@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/rd.png"><title>Statistics | Rishab Dev</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102721;color:#f9f3e5;font:18px/1.6 system-ui}main,header{width:min(90%,960px);margin:auto}header,.actions,#switches,.results{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff35;margin-bottom:44px}header a{display:flex;align-items:center;gap:12px}a{color:#a9e4c9;text-decoration:none}a:hover{text-decoration:underline}h1,h2{font:normal clamp(36px,6vw,72px)/1.14 Georgia;margin:15px 0 28px}h2{font-size:clamp(28px,4vw,42px)}small{color:#b2dfce;font-weight:600}p{max-width:72ch;color:#d6e1da}video{display:block;width:100%;border-radius:18px;background:#041b1b;aspect-ratio:16/9}figure{margin:24px 0 54px}figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin:20px 0}figcaption span{flex:1 1 300px}strong{color:#ffd89a}.pill,button,#switches a{border-radius:99px;padding:10px 17px;border:1px solid #ffffff50;font:600 16px system-ui;color:inherit;background:transparent;cursor:pointer}.pill{cursor:default;background:#f4d8a5;color:#302512}button:hover,#switches a:hover{border-color:#b9ead2}.primary,[aria-current=page]{background:#b6eaca!important;color:#102721!important}details{border-top:1px solid #ffffff44}summary{color:#b6eaca}section:has(form){margin:28px 0;padding:clamp(18px,4vw,42px);background:#1c3933;border-radius:20px}label{display:block;margin-bottom:16px}label[hidden]{display:none}input,select,textarea{display:block;width:100%;padding:13px;border-radius:9px;border:1px solid #7aa499;color:#f9f3e5;background:#102721;font:inherit;margin-top:6px}textarea{resize:vertical}.results>div{flex:1 1 128px;background:#102721;padding:14px;border-radius:10px}.results b{display:block;font-size:21px;overflow-wrap:anywhere}#answer:not(:empty){margin-top:24px;color:#ffdb9c}main{padding-bottom:80px}html[lang=ne] *{line-height:1.55}#note{font-size:16px}
+</style><header><a id="back" href="/#research-tools"><img src="/rd.png" alt="" width="38" height="38">← Rishab Dev</a><a id="language"></a></header>
+<script>const ne=new URLSearchParams(location.search).get('lang')==='ne';document.documentElement.lang=ne?'ne':'en';const lang=document.querySelector('#language');lang.textContent=ne?'English':'नेपाली';function langLink(){lang.href='?lang='+(ne?'en':'ne')+location.hash}langLink();addEventListener('hashchange',langLink);document.getElementById('back').search=ne?'?lang=ne':'?lang=en'</script><main><small id="tag"></small><h1 id="title"></h1><div id="switches"></div>
+<section><h2 id="name"></h2><p id="help"></p><form id="calc" novalidate><div id="fields"></div><div class="actions"><button class="primary" id="submit"></button><button type="button" id="demo"></button><button type="button" id="clear"></button></div></form>
+<div id="answer" aria-live="polite"></div></section><p id="note"></p></main>
+<script>
+function check(ok,msg){if(!ok)throw Error(msg)}
+const sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>sum(a)/a.length,ss=a=>{let m=avg(a);return sum(a.map(x=>(x-m)**2))}
+function lg(z){
+ const a=[676.5203681218851,-1259.1392167224028,771.32342877765313,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7]
+ let x=.9999999999998099;z--;a.forEach((v,i)=>x+=v/(z+i+1));return .9189385332046727+(z+.5)*Math.log(z+7.5)-z-7.5+Math.log(x)
+}
+function beta(x,a,b){
+ if(x<=0)return 0;if(x>=1)return 1
+ if(x>(a+1)/(a+b+2))return 1-beta(1-x,b,a)
+ let c=1e300,d=1,h=1
+ for(let k=1;k<5000;k++){
+ let m=Math.floor(k/2),v=k%2?-(a+m)*(a+b+m)*x/((a+2*m)*(a+2*m+1)):m*(b-m)*x/((a+2*m-1)*(a+2*m))
+ d=1/(1+v*d||1e-300);c=1+v/c||1e-300;h*=c*d
+ if(Math.abs(c*d-1)<1e-14&&k>2)return h*Math.exp(lg(a+b)-lg(a)-lg(b)+a*Math.log(x)+b*Math.log1p(-x))/a
+ }
+ throw Error('Convergence error')
+}
+function normal(z){
+ let x=Math.abs(z)/Math.SQRT2
+ if(x>28)return 0
+ if(x<1.5){let a=x,s=x;for(let j=1;j<50;j++){a*=-x*x/j;s+=a/(2*j+1)}return 1-2*s/Math.sqrt(Math.PI)}
+ let f=0;for(let j=150;j>0;j--)f=j/2/(x+f)
+ return Math.exp(-x*x)/Math.sqrt(Math.PI)/(x+f)
+}
+function prob(x,df,tail){
+ let p=df?beta(df/(df+x*x),df/2,.5):normal(x)
+ return tail==='both'?p:((tail==='left')===(x<0)?p/2:1-p/2)
+}
+function compute(mode,a,b,m,s,tail){
+ if(mode==='z'){check(s>0,'sigma');let z=(avg(a)-m)*Math.sqrt(a.length)/s;return {n:a.length,Mean:avg(a),Z:z,p:prob(z,0,tail)}}
+ if(mode==='p'){check(s===0||s>=1&&s<=1000000,'df');return s?{t:m,df:s,p:prob(m,s,tail)}:{Z:m,p:prob(m,0,tail)}}
+ if(mode==='anova'){
+ let n=sum(a.map(g=>g.length)),k=a.length,mu=avg(a.flat()),within=sum(a.map(ss)),between=sum(a.map(g=>g.length*(avg(g)-mu)**2))
+ check(within>0,'variation');let F=between/(k-1)/(within/(n-k));return {F,df1:k-1,df2:n-k,'η²':between/(between+within),p:beta((n-k)/(n-k+(k-1)*F),(n-k)/2,(k-1)/2)}
+ }
+ let x=a.length,y=b.length,A=ss(a),B=ss(b)
+ if(mode==='pearson'){
+ check(x===y&&x>=3,'pairs');check(A*B>0,'variation')
+ let u=avg(a),v=avg(b),r=Math.max(-1,Math.min(1,sum(a.map((z,i)=>(z-u)*(b[i]-v)))/Math.sqrt(A*B)))
+ return {n:x,r,df:x-2,p:beta(1-r*r,(x-2)/2,.5)}
+ }
+ let U=A/(x*(x-1)),V=B/(y*(y-1));check(U+V>0,'variation')
+ let df=(U+V)**2/(U*U/(x-1)+V*V/(y-1)),t=(avg(a)-avg(b))/Math.sqrt(U+V)
+ return {'Δ':avg(a)-avg(b),t,df,p:prob(t,df,tail)}
+}
+
+const by=id=>document.getElementById(id),T=(e,n)=>ne?n:e
+const modes=['z','t','anova','pearson','p'],labels=ne?['Z-परीक्षण','वेल्चको t-परीक्षण','एकतर्फी ANOVA','पियर्सन सहसम्बन्ध','p-मान']:['Z-test','Welch’s t-test','One-way ANOVA','Pearson correlation','P-value']
+const tips=[
+T('Compare one sample mean with a reference mean. Use independent observations, a known population standard deviation (σ) and a normal sampling distribution.','नमुनाको औसतलाई सन्दर्भ औसतसँग तुलना गर्नुहोस्। स्वतन्त्र अवलोकन, ज्ञात जनसङ्ख्या मानक विचलन र औसतको सामान्य वितरण आवश्यक हुन्छ।'),
+T('Compare two independent groups with approximately normal data. Unequal variances are allowed. Δ is mean A minus mean B.','लगभग सामान्य वितरण भएका दुई स्वतन्त्र समूह तुलना गर्नुहोस्। विचरण फरक हुन सक्छ। Δ समूह A र B को औसतको अन्तर हो।'),
+T('Test whether group means differ. Use independent groups, roughly normal residuals and similar variances. The F-test uses the right tail. η² is the share of variation explained by group.','समूहका औसत फरक छन् कि जाँच्नुहोस्। स्वतन्त्र समूह, लगभग सामान्य अवशेष र समान विचरण चाहिन्छ। F को दायाँ पुच्छर प्रयोग हुन्छ। η² ले समूहले व्याख्या गर्ने विचरणको अंश देखाउँछ।'),
+T('Measure a linear association. Match X and Y by position. Use independent pairs and check outliers. The two-sided test of zero correlation assumes bivariate normality.','रेखीय सम्बन्ध मापन गर्नुहोस्। X र Y का मान क्रमअनुसार मिलाउनुहोस्। स्वतन्त्र जोडी र द्विचर सामान्य वितरण चाहिन्छ। असामान्य मान जाँच्नुहोस्।'),
+T('Convert a signed Z or t statistic into a probability under the null hypothesis. For t, use the degrees of freedom from your test.','Z वा t बाट शून्य परिकल्पना अन्तर्गतको सम्भाव्यता निकाल्नुहोस्। t का लागि आफ्नो परीक्षणको स्वतन्त्रताको मात्रा प्रयोग गर्नुहोस्।')]
+let mode
+function field(k,label,number=false){return '<label>'+label+(number?'<input type="number" step="any" id="'+k+'">':'<textarea id="'+k+'" rows="3" spellcheck="false"></textarea>')+'</label>'}
+function menu(k,label,arr){return '<label>'+label+'<select id="'+k+'">'+arr.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')+'</select></label>'}
+function show(){
+ let ix=Math.max(0,modes.indexOf(location.hash.slice(1)));mode=modes[ix]
+ by('switches').innerHTML=modes.map((m,j)=>'<a '+(j===ix?'aria-current="page"':'')+' href="#'+m+'">'+labels[j]+'</a>').join('')
+ by('name').textContent=labels[ix];by('help').textContent=tips[ix];by('answer').replaceChildren()
+ let f=mode==='anova'?field('a',T('One group per line · at least two groups','प्रत्येक पङ्क्तिमा एक समूह · कम्तीमा दुई समूह')):mode==='p'?menu('dist',T('Distribution','वितरण'),[['z','Z'],['t','Student t']])+field('m',T('Test statistic','परीक्षण तथ्याङ्क'),true)+field('s',T('Degrees of freedom','स्वतन्त्रताको मात्रा'),true):mode==='z'?field('a',T('Sample values','नमुना मान'))+field('m',T('Reference mean (μ₀)','सन्दर्भ औसत (μ₀)'),true)+field('s',T('Known population SD (σ)','ज्ञात मानक विचलन (σ)'),true):field('a',mode==='t'?T('Group A','समूह A'):'X')+field('b',mode==='t'?T('Group B','समूह B'):'Y')
+ if(['t','p','z'].includes(mode))f+=menu('tail',T('Alternative','वैकल्पिक परिकल्पना'),[['both',T('Two-sided (≠)','दुवैतर्फ (≠)')],['left',T('Left tail (<)','बायाँ (&lt;)')],['right',T('Right tail (>)','दायाँ (&gt;)')]])
+ by('fields').innerHTML=f
+ if(mode==='p'){let change=()=>by('s').parentNode.hidden=by('dist').value==='z';by('dist').onchange=change;change()}
+ by('note').textContent=T('Calculations run in this tab. ','गणना यही ट्याबमा हुन्छ। ')+(mode==='p'?T('A p-value does not give the probability that a hypothesis is true.','p-मानले परिकल्पना सही हुने सम्भाव्यता बताउँदैन।'):T('Separate numbers with commas or spaces. Use a decimal point. Examples use fictional data.','मानलाई अल्पविराम वा स्पेसले छुट्याउनुहोस्। उदाहरणका तथ्याङ्क काल्पनिक हुन्।'))
+}
+by('tag').textContent=T('Research tools','अनुसन्धान उपकरण');by('title').textContent=T('Statistics','तथ्याङ्कशास्त्र')
+by('submit').textContent=T('Calculate','गणना गर्नुहोस्');by('demo').textContent=T('Load example','उदाहरण');by('clear').textContent=T('Clear','हटाउनुहोस्')
+by('clear').onclick=show;by('demo').onclick=()=>{show();let ex={z:{a:'12, 14, 11, 13, 15',m:12,s:2},t:{a:'12, 14, 11, 13, 15',b:'8, 12, 10, 11'},anova:{a:'5, 6, 7, 8\n8, 9, 7, 10\n10, 11, 9, 12'},pearson:{a:'1, 2, 3, 4, 5',b:'3, 4, 7, 6, 9'},p:{m:1.96}};for(let [k,v] of Object.entries(ex[mode]))by(k).value=v}
+by('calc').oninput=()=>by('answer').replaceChildren()
+by('calc').onsubmit=e=>{
+ e.preventDefault()
+ try{
+ const num=v=>{check(v.trim()!==''&&Number.isFinite(+v)&&Math.abs(+v)<=1e30,'input');return +v}
+ const series=v=>{check(!/(^,|,\s*,|,$)/.test(v.trim()),'input');let a=v.trim().split(/[\s,]+/).map(num);check(a.length>=(mode==='z'?1:2),'count');return a}
+ const val=k=>by(k)?.value
+ let a=mode==='p'?[]:mode==='anova'?val('a').trim().split(/\n/).map(series):series(val('a'))
+ if(mode==='anova')check(a.length>=2,'groups')
+ let s=mode==='z'||val('dist')==='t'?num(val('s')):0
+ if(val('dist')==='t')check(s>=1,'df')
+ let o=compute(mode,a,by('b')?series(val('b')):[],by('m')?num(val('m')):0,s,val('tail'))
+ check(Object.values(o).every(Number.isFinite)&&o.p>=0&&o.p<=1,'input')
+ by('answer').innerHTML='<div class="results">'+Object.entries(o).map(([k,v])=>'<div><small>'+(k==='Mean'?T('Mean','औसत'):k)+'</small><b>'+(k==='p'&&v<1e-15?'&lt; 1e−15':+v.toPrecision(7))+'</b></div>').join('')+'</div>'
+ }catch(err){by('answer').textContent=T(({sigma:'Enter a positive population SD.',df:'Enter degrees of freedom from 1 to 1,000,000.',pairs:'Enter at least three complete X and Y pairs of equal length.',variation:'Insufficient variation for this test.',groups:'Enter at least two groups.',count:'Enter at least two values per group.'})[err.message]||'Check all inputs and enter valid numbers.', 'सबै मान, समूहको सङ्ख्या, जोडी, विचरण र आवश्यक क्षेत्र जाँच्नुहोस्।')}
+}
+onhashchange=show;show()
+</script>
+</html>
