@@ -1,0 +1,38 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Helix · Rishab Dev</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4%;background:#f2f5f1;color:#163d38;font:15px/1.5 system-ui}header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}b{font-size:24px;letter-spacing:-1px}section{margin:22px 0;padding:30px;background:#103f3b;color:white;border-radius:20px;background-image:repeating-radial-gradient(ellipse at 115% 150%,transparent 0 19px,#86cbb022 20px 21px)}h1{font:38px Georgia;margin:6px 0}small{color:#57706a}section small{color:#bbebcf;letter-spacing:2px}button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #ccd9d2;border-radius:10px;padding:10px;max-width:100%}button{cursor:pointer}button:hover,.active,form button{background:#116959;color:white}main{display:grid;grid-template-columns: minmax(270px,36%) 1fr;gap:22px;margin:20px 0}form,article{padding:20px;background:white;border-radius:16px;border:1px solid #dce5dd;min-width:0;align-self:start}label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}input,textarea,select{width:100%;font-size:15px;font-weight:400;margin-top:4px}article{margin:12px 0;overflow-wrap:anywhere}p{white-space:pre-wrap}h3{margin:5px 0}aside{min-width:0}footer{margin-top:24px}@media(max-width:680px){main{display:block}aside{margin-top:20px}}@media print{form,nav,button,input,footer{display:none}main{display:block}article{break-inside:avoid}section,section small{color:black}}
+</style>
+<header><b>∿ Helix</b> Research notebook</header>
+<section><small>BIOTECHNOLOGY & GENETICS</small><h1>Lab & desk</h1><div id=stats></div></section>
+<nav id=tabs></nav>
+<main><form id=editor></form><aside><input id=q type=search placeholder="Search by project, ID, gene or keyword" aria-label="Search records"><div id=list></div></aside></main>
+<footer><button onclick="download('json')">Back up all</button><button onclick="file.click()">Restore backup</button><input hidden type=file id=file accept=".json"><button onclick="download('csv')">Export visible CSV</button><button onclick="print()">Print visible records</button></footer>
+<p><small>Saved in this browser on this device. Back up before moving the file or clearing browser data. Use coded IDs only. Keep sensitive genetic data and official records in your institution’s approved system.</small></p>
+<script>
+const fields={'Lab notes':['Record or sample ID','Observation and units','Source file / page','Uncertainty or follow-up'],'Genetics':['Gene or trait','Organism','Reference assembly / accession and version','Evidence and limitations'],'Papers':['Paper title','DOI or PMID','Access and verification status','Finding, page and limitations'],'Tasks':['Next action','Related record ID','Notes']},key='helixRD1',names=Object.keys(fields)
+let data=JSON.parse(localStorage.getItem(key)||'[]'),mode=names[0],editing=null,visible=[]
+function button(t,f,parent){let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;parent.append(b);return b}
+function formView(r){
+editing=r||null;editor.replaceChildren()
+let labels=['Project',mode==='Tasks'?'Due date':'Date',...fields[mode]]
+labels.forEach((t,i)=>{let l=document.createElement('label');l.textContent=t;let a=document.createElement(i===labels.length-1?'textarea':'input');if(i===1)a.type='date';if(a.tagName==='TEXTAREA')a.rows=4;a.required=i<3;a.value=r?r.values[i]:i===1?new Date().toLocaleDateString('sv-SE'):'';l.append(a);editor.append(l)})
+button(r?'Save changes':'+ Save record',null,editor).type='submit';if(r)button('Cancel',()=>formView(),editor)
+}
+function save(next){try{localStorage.setItem(key,JSON.stringify(next))}catch{alert('Storage unavailable. Export a backup before closing.');return false}data=next;draw();return true}
+editor.onsubmit=e=>{e.preventDefault();let values=Array.from(editor.querySelectorAll('input,textarea'),a=>a.value.trim());if(!values[0]||!values[2])return;let r={mode,values,done:editing?.done||false};if(save([r,...data.filter(x=>x!==editing)])){q.value='';formView();draw()}}
+function draw(){
+stats.textContent=data.length+' records  ·  '+data.filter(x=>x.mode==='Tasks'&&!x.done).length+' open tasks'
+tabs.replaceChildren();for(let n of [...names,'All records'])button(n,()=>{mode=n;editor.hidden=n==='All records';if(!editor.hidden)formView();draw()},tabs).className=n===mode?'active':''
+visible=data.filter(r=>(mode==='All records'||mode===r.mode)&&r.values.join(' ').toLowerCase().includes(q.value.toLowerCase()))
+list.replaceChildren();if(!visible.length)list.textContent=q.value?'No matches in this view. Try All records.':'No entries yet. Your saved records will appear here.'
+for(let r of visible){let a=document.createElement('article');list.append(a);function line(tag,t){let el=document.createElement(tag);el.textContent=t;a.append(el)}
+let v=r.values;line('small',r.mode+' · '+v[0]+' · '+(r.mode==='Tasks'?(r.done?'Completed · due ':'Due '):'')+v[1]);line('h3',v[2]);v.slice(3).forEach((s,i)=>{if(s)line('p',fields[r.mode][i+1]+' — '+s)})
+if(r.mode==='Tasks')button(r.done?'Reopen':'Complete',()=>{if(editing===r)formView();save(data.map(x=>x===r?{...x,done:!x.done}:x))},a)
+button('Edit',()=>{mode=r.mode;editor.hidden=false;formView(r);draw();editor.scrollIntoView()},a)
+button('Delete',()=>{if(confirm('Delete this record?')){if(editing===r)formView();save(data.filter(x=>x!==r))}},a)
+}}
+q.oninput=draw
+function download(ext){let cols=[...new Set(Object.values(fields).flat())];let out=ext==='json'?JSON.stringify(data):[['Type','Project','Date or due date','Completed',...cols],...visible.map(r=>[r.mode,...r.values.slice(0,2),r.mode==='Tasks'?String(r.done):'',...cols.map(c=>fields[r.mode].includes(c)?r.values[2+fields[r.mode].indexOf(c)]:'')])].map(row=>row.map(s=>'"'+s.replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ext==='csv'?'\uFEFF':'',out]));a.download='Helix-'+Date.now()+'.'+ext;a.click()}
+file.onchange=async()=>{try{let rows=JSON.parse(await file.files[0].text());if(!Array.isArray(rows)||!rows.every(r=>names.includes(r.mode)&&typeof r.done==='boolean'&&Array.isArray(r.values)&&r.values.length===fields[r.mode].length+2&&r.values.every(v=>typeof v==='string')))throw Error();if(confirm('Replace all records with '+rows.length+' backed-up records?')){save(rows);if(!editor.hidden)formView()}}catch{alert('Invalid Helix backup.')}file.value=''}
+formView();draw()
+</script></html>
