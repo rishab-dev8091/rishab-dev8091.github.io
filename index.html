@@ -173,4 +173,215 @@ if('IntersectionObserver' in window){
  document.querySelectorAll('img').forEach(pic=>{photoObserver.observe(pic);for(const name of ['load','error'])pic.addEventListener(name,()=>{pendingPhotos.delete(pic);showProgress()})});
  window.addEventListener('load',showProgress);
 }
-</script></body></html>
+</script><!-- Portfolio motion and arcade experiment -->
+<style>
+#skyRD,#glowRD{position:fixed;inset:0;pointer-events:none;z-index:5}
+#glowRD{inset:-200px auto auto -200px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,#ffe4a83d, #64e7cc16 36%,transparent 70%);opacity:0;transition:opacity .3s}
+body{isolation:isolate}#playRD button{transition:none}#playRD button:active{transform:none}
+body:before,header:before,#research-tools:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 48% 55% at 26% 37%,#40d6ba35,transparent),radial-gradient(ellipse 40% 50% at 76% 70%,#efad6530,transparent);background-size:148% 145%;animation:auroraRD 23s ease-in-out infinite alternate}
+body:before{position:fixed}header:before{z-index:0;opacity:.7}header article{position:relative}
+#research-tools{position:relative;isolation:isolate}
+@keyframes auroraRD{from{background-position:0 85%}to{background-position:100% 10%}}
+.stories article,.notes details,#experience details,#research-tools ul{border:1px solid var(--edge);background:color-mix(in srgb,var(--paper) 58%,transparent);backdrop-filter:blur(12px);border-radius:22px;padding:clamp(16px,2vw,30px);box-shadow:0 12px 36px #092b2409}
+.stories{align-items:start}.stories img,.grid img{border-radius:14px}
+#research-tools ul{background:#ffffff09;border-color:#ffffff26}#research-tools li:last-child{border:0}
+#main,.grid button,.stories img,.portrait,details,#research-tools li,nav a,button,.cta,.local{transition:rotate .32s,translate .26s,transform .35s,color .3s,background-color .3s,filter .35s}
+.grid,.stories article,#experience>div,.notes,#research-tools ul,figure{perspective:1100px}
+footer{padding-bottom:max(110px,8vw)}
+@media(min-width:721px){aside{bottom:78px}}
+html:has(#playRD[open]){overflow:hidden}
+#launchRD,#playRD{color:#faf4dc;background:#0d2925f5;border:1px solid #e6d5a857;box-shadow:0 10px 40px #001a1940;backdrop-filter:blur(20px)}
+#launchRD{position:fixed;z-index:10;right:18px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;border-radius:40px;padding:11px 17px;font:bold 14px Arial}
+#launchRD svg{width:24px;color:#efcf92}
+#playRD{position:fixed;inset:auto 0 0;margin:0 auto;border-radius:26px 26px 0 0;border-bottom:0;width:min(100%,530px);max-width:100%;max-height:94dvh;padding:20px 22px calc(22px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at top left,#245648,transparent 66%),#0a211ff7;font:15px/1.45 Arial;overscroll-behavior:contain}
+#playRD[open]{animation:drawerRD .32s ease-out}
+@keyframes drawerRD{from{transform:translateY(100%)}}
+#playRD::backdrop{background:#02181388}
+#playRD button{position:static;width:auto;height:auto;color:inherit;font:inherit;background:#ffffff0b;border:1px solid #ffffff25;border-radius:14px;padding:10px 13px;touch-action:manipulation}
+#playRD button:hover,#launchRD:hover{border-color:#edcf93;background-color:#254c42}
+#playRD .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#playRD h2{font-size:34px;margin:0}
+#playRD .tag{font:600 10px Arial;letter-spacing:2px;color:#efcf93;margin-bottom:7px}
+#playRD #exitRD{font-size:24px;line-height:1}
+#playRD .choice{display:grid;grid-template-columns:50px 1fr auto;align-items:center;text-align:left;width:100%;margin-top:12px;padding:16px;gap:12px}
+#playRD b{display:block;font:22px Georgia;margin-bottom:4px}
+#playRD .sub{font-size:13px;color:#c0d3cc}
+#playRD svg{width:48px}
+#playRD .score{margin:16px 0;color:#ecd39d;font-variant-numeric:tabular-nums}
+#playRD .deck{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#playRD .deck button{padding:0;height:clamp(50px,11dvh,90px);font:25px Georgia;background:repeating-linear-gradient(45deg,#ffffff04 0 5px,#ffffff0b 5px 6px);color:#addacc}
+#playRD .deck .up{background:#f2dfaf;color:#12322b;animation:flipRD .2s}
+@keyframes flipRD{from{transform:rotateY(90deg)}}
+#playRD .deck .done{background:#88d6bb;color:#102e25}
+#playRD #padRD{width:100%;min-height:28dvh;font:26px Georgia}
+#playRD #boardRD{display:block;margin:auto;padding:0;overflow:hidden;width:min(100%,48dvh);touch-action:none}
+#boardRD canvas{display:block;width:100%}
+@media(max-width:720px){#launchRD{padding:10px;right:10px}#launchRD span{display:none}header{padding-bottom:75px}}
+@media(prefers-reduced-motion:reduce){#playRD[open],#playRD .deck .up,body:before,header:before,#research-tools:before{animation:none}#skyRD,#glowRD{display:none}}
+@media print{#launchRD,#skyRD,#glowRD,body:before{display:none}}
+</style>
+<canvas id="skyRD" aria-hidden="true"></canvas><div id="glowRD" aria-hidden="true"></div>
+<button id="launchRD" aria-label="Open arcade" aria-haspopup="dialog"><svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M7 4h10q4 0 5 10t-6-1H8q-7 11-6 1T7 4Z"/><path d="M6 9h4M8 7v4m7-1h.2M18 8h.2"/></svg><span>Arcade</span></button>
+<dialog id="playRD" lang="en" aria-labelledby="titleRD"><div class="bar"><div><div class="tag">RD  /  FIELD BREAK</div><h2 id="titleRD">Arcade</h2></div><button id="exitRD" aria-label="Close arcade">×</button></div><div id="stageRD"></div></dialog>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),box=$('playRD'),stage=$('stageRD'),launch=$('launchRD'),
+sky=$('skyRD'),ctx=sky.getContext('2d'),glow=$('glowRD'),hero=$('main'),
+reduce=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+let w,h,stars=[],mx=-999,my=-999,last=0,frame=0,tilted,magnet,scrollFrame=0,target;
+function resize(){
+ w=sky.width=innerWidth;h=sky.height=innerHeight;
+ stars=Array.from({length:Math.min(68,Math.ceil(w*h/15500))},()=>({x:Math.random()*w,y:Math.random()*h,v:Math.random()*2-1,u:Math.random()*2-1}));
+ depth()
+}
+function draw(t){
+ frame=requestAnimationFrame(draw);
+ if(t-last<40)return;
+ let dt=Math.min(70,t-last)/1000;last=t;
+ ctx.clearRect(0,0,w,h);
+ const dark=document.body.classList.contains('dark')||scrollY<h*.55;
+ ctx.fillStyle=ctx.strokeStyle=dark?'#c8ffeb':'#1a776a';
+ function line(a,b,d,r,k){if(d>=r)return;ctx.globalAlpha=k*(1-d/r);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+ stars.forEach((p,i)=>{
+ let dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy),push=Math.max(0,1-d/110);
+ p.x=(w+p.x+dt*(p.v*10+dx*push*2))%w;p.y=(h+p.y+dt*(p.u*10+dy*push*2))%h;
+ ctx.globalAlpha=.42;ctx.beginPath();ctx.arc(p.x,p.y,1.35,0,7);ctx.fill();
+ line(p,{x:mx,y:my},d,165,.55);
+ for(let j=0;j<i;j++){let q=stars[j];line(p,q,Math.hypot(p.x-q.x,p.y-q.y),154,.26)}
+ })
+}
+function depth(){if(scrollY>h*1.5)return;hero.style.translate=reduce.matches?'':'0 '+Math.min(h,Math.max(0,scrollY))*(w>720?.16:.07)+'px'}
+function reset(){if(tilted)tilted.style.rotate='';if(magnet)magnet.style.translate='';tilted=magnet=null}
+function leave(){reset();mx=my=-999;glow.style.opacity=0}
+function stop(){cancelAnimationFrame(scrollFrame);scrollFrame=0}
+function sync(){
+ cancelAnimationFrame(frame);stop();leave();depth();
+ const pause=reduce.matches||document.hidden||document.querySelector('dialog[open]');
+ document.getAnimations().forEach(a=>{if(a.animationName==='auroraRD')pause?a.pause():a.play()});
+ if(!pause)frame=requestAnimationFrame(draw)
+}
+addEventListener('resize',resize);addEventListener('scroll',depth,{passive:true});
+document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync);
+document.querySelectorAll('dialog').forEach(d=>new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['open']}));
+resize();sync();
+document.addEventListener('pointermove',e=>{
+ if(!fine.matches||reduce.matches||e.pointerType==='touch'||document.querySelector('dialog[open]'))return;
+ mx=e.clientX;my=e.clientY;glow.style.transform='translate('+mx+'px,'+my+'px)';glow.style.opacity=1;
+ let a=e.target.closest('.grid button,.stories img,.portrait,details,#research-tools li,header figure,nav a,button,.cta,.local');
+ if(a?.tagName==='FIGURE')a=hero;
+ if(a!==tilted)reset();if(!a)return;
+ tilted=a;let r=a.getBoundingClientRect(),x=(mx-r.left)/r.width-.5,y=(my-r.top)/r.height-.5;
+ a.style.rotate=(-y)+' '+x+' 0 '+Math.min(a===hero?1.2:5,Math.hypot(x,y)*8)+'deg';
+ if(a.matches('button:not(.grid button),.cta,nav a,.local')){magnet=a;a.style.translate=x*11+'px '+y*9+'px'}
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',leave);addEventListener('blur',leave);
+for(let event of ['pointerdown','keydown','touchstart','hashchange'])addEventListener(event,stop,{passive:true});
+function glide(){
+ let diff=target-scrollY;
+ if(Math.abs(diff)<1){scrollTo({top:target,behavior:'instant'});stop();return}
+ scrollTo({top:scrollY+diff*.2,behavior:'instant'});
+ if(Math.abs(diff)<=3||scrollY>=document.documentElement.scrollHeight-innerHeight&&diff>0){scrollTo({top:target,behavior:'instant'});stop();return}
+ scrollFrame=requestAnimationFrame(glide)
+}
+addEventListener('wheel',e=>{
+ if(!fine.matches||reduce.matches||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||!e.cancelable||e.deltaX||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select,video,[contenteditable]')||(!e.deltaMode&&Math.abs(e.deltaY)<48)){stop();return}
+ e.preventDefault();target=Math.round(Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,(scrollFrame?target:scrollY)+e.deltaY*([1,18,innerHeight][e.deltaMode]||1))));
+ if(!scrollFrame)scrollFrame=requestAnimationFrame(glide)
+},{passive:false});
+const names=['River Flight','Reaction Time','Memory Flip'],descriptions=['Guide a firefly through the reeds','Tap as soon as the signal turns green','Find six pairs in as few moves as possible'],
+icons=['<path d="M5 32Q12 15 22 22T43 13" stroke-dasharray="3 4"/><circle cx="33" cy="15" r="7" fill="#f6d486"/>','<circle cx="24" cy="26" r="15"/><path d="M24 26l7-8M19 6h10M24 6v5"/>','<rect x="8" y="9" width="22" height="29" rx="4" transform="rotate(-12 19 24)"/><rect x="19" y="12" width="21" height="28" rx="4" fill="#285b50"/><path d="M29 20v12m-6-6h12"/>'];
+let cleanup=()=>{},record={},game;
+function best(value){
+ let key='rd.arcade.v1.'+game,n=record[key]||0;
+ try{n=Number(localStorage.getItem(key))||n}catch{}
+ if(value&&(!n||(game===0?value>n:value<n))){
+ record[key]=n=value;try{localStorage.setItem(key,String(n))}catch{}
+ }
+ $('bestRD').textContent='Best  '+(n||'—')+(game===1?' ms':'')
+}
+function menu(){
+ cleanup();cleanup=()=>{};game=-1;$('titleRD').textContent='Arcade';
+ stage.innerHTML=names.map((n,i)=>'<button class="choice"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#fad593" stroke-width="2">'+icons[i]+'</svg><span><b>'+n+'</b><span class="sub">'+descriptions[i]+'</span></span>→</button>').join('')+'<p class="sub">Personal bests stay in this browser when storage is available.</p>';
+ stage.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>start(i));
+ if(box.open)stage.firstElementChild.focus()
+}
+launch.onclick=()=>{menu();box.showModal()};
+$('exitRD').onclick=()=>box.close();
+box.onclose=()=>{cleanup();cleanup=()=>{};launch.focus({preventScroll:true})};
+box.onclick=e=>{if(e.target===box&&e.clientY<box.getBoundingClientRect().top)box.close()};
+function start(i){
+ cleanup();game=i;$('titleRD').textContent=names[i];
+ stage.innerHTML='<div class="bar score"><button id="backRD">← Games</button><span id="statusRD" aria-live="polite"></span><span id="bestRD"></span></div><div id="gameRD"></div>';
+ $('backRD').onclick=menu;best();
+ [flight,reaction,memory][i]($('gameRD'),$('statusRD'));
+ $('gameRD').querySelector('button').focus({preventScroll:true})
+}
+function reaction(area,status){
+ area.innerHTML='<button id="padRD">Tap to begin</button>';
+ let pad=$('padRD'),phase=0,timer,time,raf;
+ function clear(){clearTimeout(timer);cancelAnimationFrame(raf);phase=0;pad.style.background=''}
+ function hit(){
+ if(phase===1){clear();pad.textContent='Too soon · Try again';return}
+ if(phase===2){let ms=Math.max(1,Math.round(performance.now()-time));clear();best(ms);status.textContent=ms+' ms';pad.textContent=ms+' ms · Play again';return}
+ phase=1;pad.style.background='#803b36';pad.textContent='Wait for green…';
+ timer=setTimeout(()=>raf=requestAnimationFrame(()=>{phase=2;pad.style.background='#117349';pad.textContent='Tap now!';time=performance.now()}),1400+Math.random()*3100)
+ }
+ pad.onpointerdown=e=>{if(e.isPrimary&&e.button===0)hit()};
+ pad.onclick=e=>{if(!e.detail)hit()};
+ function hide(){if(document.hidden){clear();pad.textContent='Tap to begin'}}
+ document.addEventListener('visibilitychange',hide);cleanup=()=>{clear();document.removeEventListener('visibilitychange',hide)}
+}
+function memory(area,status){
+ let deck=['A','T','G','C','α','β'];deck=deck.concat(deck);
+ for(let i=11;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+ let first,moves=0,pairs=0,locked=false,timer;
+ area.innerHTML='<div class="deck"></div><p><button id="againRD">Shuffle & restart</button></p>';status.textContent='0 moves';
+ $('againRD').onclick=()=>start(2);
+ deck.forEach((s,i)=>{
+ const b=document.createElement('button');area.firstChild.append(b);
+ function hide(){b.textContent='✧';b.className='';b.setAttribute('aria-label','Card '+(i+1))}
+ hide();b.onclick=()=>{
+ if(locked||b.className)return;
+ b.className='up';b.textContent=s;b.removeAttribute('aria-label');
+ if(!first){first={b,s,hide};return}
+ status.textContent=++moves+' moves';
+ if(first.s===s){first.b.className=b.className='done';first=null;if(++pairs===6){best(moves);status.textContent='Won in '+moves+'!'}}
+ else{locked=true;timer=setTimeout(()=>{hide();first.hide();first=null;locked=false},720)}
+ }
+ });cleanup=()=>clearTimeout(timer)
+}
+function flight(area,status){
+ area.innerHTML='<button id="boardRD" aria-label="Tap or press space to fly"><canvas width="640" height="800"></canvas></button><div class="sub">Tap or press Space to fly between the reeds.</div>';
+ let board=$('boardRD'),c=board.firstChild.getContext('2d'),y,v,pipes,score,state,raf,last;
+ c.scale(2,2);
+ function init(){y=190;v=0;pipes=[{x:330,y:185}];score=0;state='Tap to fly';status.textContent='Score 0';paint()}
+ function paint(){
+ let bg=c.createLinearGradient(0,0,0,400);bg.addColorStop(0,'#133549');bg.addColorStop(.75,'#53978a');bg.addColorStop(1,'#123c42');c.fillStyle=bg;c.fillRect(0,0,320,400);
+ function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+ dot(238,80,32,'#ffedbb');for(let i=0;i<42;i++)dot(i*37%320,i*i*17%220,1,'#fff9');
+ for(let j=0;j<3;j++){c.fillStyle=['#346768','#245759','#144449'][j];c.beginPath();c.moveTo(0,400);for(let x=0;x<=320;x+=8)c.lineTo(x,245+42*j+Math.sin(x*.03+j*2)*29+Math.cos(x*.09)*7);c.lineTo(320,400);c.fill()}
+ for(let p of pipes){for(let i=0;i<4;i++){let x=p.x+i*10;c.fillStyle=i%2?'#123833':'#174c41';c.fillRect(x,0,10,p.y-60);c.fillRect(x,p.y+60,10,400);c.fillStyle='#82bd92';c.fillRect(x,p.y-65,9,5);c.fillRect(x,p.y+60,9,5)}}
+ dot(65,y-8,6,'#e0fffdad');dot(76,y-9,5,'#e0fffdad');dot(70,y,16,'#ffde7338');dot(70,y,9,'#ffdc76');dot(74,y-2,2,'#172e2a');
+ if(state){c.fillStyle='#082320dd';c.fillRect(0,230,320,58);c.fillStyle='#fff1c8';c.font='21px Georgia';c.textAlign='center';c.fillText(state,160,266)}
+ }
+ function tick(t){
+ let dt=Math.min(.035,(t-last)/1000);last=t;v+=780*dt;y+=v*dt;
+ let dead=y<9||y>391;
+ for(let p of pipes){p.x-=dt*Math.min(155,99+score*3);
+ if(p.x<79&&p.x+40>61&&Math.abs(y-p.y)>51)dead=true;
+ if(!p.passed&&p.x+40<61){p.passed=true;status.textContent='Score '+(++score);best(score)}}
+ if(pipes.at(-1).x<141)pipes.push({x:330,y:115+Math.random()*165});
+ if(pipes[0].x< -40)pipes.shift();
+ if(dead)state='Score '+score+' · Tap to retry';
+ paint();if(!state)raf=requestAnimationFrame(tick)
+ }
+ function flap(){if(state){if(state.startsWith('Score'))init();state='';last=performance.now();raf=requestAnimationFrame(tick)}v=-260}
+ board.onclick=flap;board.onkeydown=e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();if(!e.repeat)flap()}};
+ function pause(){if(document.hidden&&!state){cancelAnimationFrame(raf);state='Tap to resume';paint()}}
+ document.addEventListener('visibilitychange',pause);cleanup=()=>{cancelAnimationFrame(raf);document.removeEventListener('visibilitychange',pause)};init()
+}
+})();
+</script>
+<!-- End portfolio experiment -->
+</body></html>
