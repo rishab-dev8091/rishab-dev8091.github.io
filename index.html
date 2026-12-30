@@ -93,7 +93,7 @@ body:not(.dark) footer{background:#112320}
 body:not(.dark) .cta{background:#a6deca;color:#102721}
 body:not(.dark) .cta:hover{background:#f0d3a8}
 nav .brand{width:48px;flex:none}nav .brand img{width:100%;height:auto}
-.emails{display:grid;gap:9px}.emails a:last-child{color:#a6deca}.opportunities{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:9px;line-height:1.45}
+.emails{display:grid;gap:9px}.emails a:nth-child(2){color:#a6deca}.opportunities{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:9px;line-height:1.45}
 footer a:hover{color:#fff}.emails a{overflow-wrap:anywhere}
 @media(max-width:720px){nav .brand{width:40px}.emails{font-size:15px}}
 }@media print{.opportunities{display:none}.emails a{display:block}}</style><body><div class="road busy" aria-hidden="true"><span>🚗</span></div><script>window.addEventListener('load',()=>document.querySelector('.road').classList.remove('busy'),{once:true})</script><nav><a class="brand" href="#rishab-dev" aria-label="Rishab Dev home"><img src="/rd.png" width="48" height="48" alt="RD"></a><a href="#work">Research</a><a href="#experience">Experience</a><a href="#mbust-insights">MBUST Insights</a><a href="#photos">Gallery</a><a href="#contact">Contact</a><button class="round" aria-label="Toggle dark mode" onclick="this.textContent=document.body.classList.toggle('dark')?'☀':'☾'">☾</button><button id="language" lang="ne">नेपाली</button></nav>
@@ -164,7 +164,7 @@ html.rdOn:not(.rdPaused) #glowRD.hotRD:after{border-color:#ffde86;inset:142px;an
 <p>Research interests include virology, cancer biology, single-cell sequencing, CRISPR and vaccine development.</p><div class="societies"><small>Professional memberships</small><ul><li>Outreach Member, American Society for Microbiology</li><li>Student Member, Microbiology Society</li></ul></div></div></section>
 <section id="skills"><h2>Technical skills</h2><div class="skillColumns"><article><h3>Laboratory skills</h3><dl><dt>Molecular biology</dt><dd>Manual and automated DNA and RNA extraction, conventional PCR, RT-PCR, qPCR and gel electrophoresis.</dd><dt>Microbiology and plant tissue culture</dt><dd>Culture media preparation, fungal subculturing, tissue culture of tea and ornamental plants, and plant disease identification.</dd><dt>Microscopy and instrumentation</dt><dd>Compound and stereo microscopy, micropipetting, optical density measurement by spectrophotometry, microplate reader operation and gas chromatography.</dd></dl></article><article><h3>Computer skills</h3><dl><dt>Reference management</dt><dd>Zotero and other citation tools for organizing research papers, inserting citations and preparing bibliographies.</dd><dt>Bibliometric analysis</dt><dd>VOSviewer for mapping keyword relationships and visualizing citation networks in scientific literature.</dd><dt>GitHub, AI and web publishing</dt><dd>I use prompt engineering to guide AI tools in building and editing websites. I manage files and track changes with GitHub repositories and integrations, then publish with GitHub Pages.</dd></dl></article></div></section>
 <h2 id=photos>Field &amp; lab gallery</h2><section class=grid><button><img src="15.webp" alt="Collecting water at the riverbank">Bagmati River sampling</button><button><img src="1.webp" alt="Micropipette work at the laboratory bench">At the laboratory bench</button><button><img src="7.webp" alt="Rishab at an agricultural event in Dhulikhel">Agriculture event 2026 · Kathmandu University</button></section>
-<footer id=contact><b><a class="local opportunities" href="/opportunities/">Research opportunities ↗</a></b><div class="emails"><a href="mailto:rishabdev0@gmail.com">rishabdev0@gmail.com</a><a href="mailto:rishab.795402@trc.tu.edu.np">rishab.795402@trc.tu.edu.np</a></div><a href="https://www.linkedin.com/in/rishab-dev-847236220/">LinkedIn ↗</a><a class="local credit" href="/credits/">Built with HTML, CSS, JavaScript &amp; GitHub — but who wrote the code?</a></footer>
+<footer id=contact><b><a class="local opportunities" href="/opportunities/">Research opportunities ↗</a></b><div class="emails"><a href="mailto:rishabdev0@gmail.com">rishabdev0@gmail.com</a><a href="mailto:rishab.795402@trc.tu.edu.np">rishab.795402@trc.tu.edu.np</a><a id="bloomLink" href="bouquet.mp4?v=funk" aria-haspopup="dialog" aria-controls="bloomBox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7C11 0 3 1 6 5q1 2 6 2c1-7 9-6 6-2q-1 2-6 2Z"/></svg><span>A small gift for you</span></a></div><a href="https://www.linkedin.com/in/rishab-dev-847236220/">LinkedIn ↗</a><a class="local credit" href="/credits/">Built with HTML, CSS, JavaScript &amp; GitHub — but who wrote the code?</a></footer>
 <dialog><img alt=""><button aria-label="Close photo" onclick="this.parentNode.close()">×</button><output></output></dialog><dialog id="film" aria-labelledby="filmTitle"><div class="road" aria-hidden="true"><span>🚗</span></div><video src="fieldnotes.mp4" preload="none" playsinline controls muted></video><p id="filmTitle">From the Bagmati riverbank to the microscope. A silent photo film from my field and lab work.</p><button aria-label="Close film" onclick="this.parentNode.close()">×</button></dialog>
 <script>
 const hero=document.querySelector('#main'),gallery=[...document.querySelectorAll('.grid img')],modal=document.querySelector('dialog');
@@ -282,11 +282,11 @@ html.rdOff{scroll-behavior:auto}
 <button id="motionRD" type="button"><i aria-hidden="true"></i><span>Motion</span></button>
 <!-- Bouquet gift -->
 <style>
-#bloomLink{position:fixed;right:146px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:10;display:flex;gap:8px;align-items:center;min-height:46px;background:#251629f5;border:1px solid #f9acd386;border-radius:40px;box-shadow:0 6px 25px #170e2433;color:#ffe5f5;padding:10px 16px;font:600 14px/1.3 system-ui;text-decoration:none;white-space:nowrap}
+#bloomLink{display:inline-flex;width:fit-content;justify-self:end;margin-top:4px;gap:8px;align-items:center;min-height:46px;background:#251629f5;border:1px solid #f9acd386;border-radius:40px;box-shadow:0 6px 25px #170e2433;color:#ffe5f5;padding:10px 16px;font:600 14px/1.3 system-ui;text-decoration:none;white-space:nowrap}
 #bloomLink:hover,#bloomLink:focus-visible{background:#50223d;box-shadow:0 0 22px #ff84c348}
 #bloomLink svg{width:19px;height:19px;color:#ffaad5}
-@media(max-width:720px){#bloomLink{right:66px;font-size:12px;min-height:44px;padding:9px 11px;gap:6px}}
-@media(max-width:480px){#bloomLink{right:10px;bottom:calc(69px + env(safe-area-inset-bottom))}}
+@media(max-width:720px){#bloomLink{font-size:13px;min-height:44px;padding:9px 11px;gap:6px}}
+.giftEnd{flex-basis:100%;display:flex;justify-content:flex-end}footer:has(.giftEnd){flex-wrap:wrap}#bloomBox #bloomCode{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;min-height:8.4em}#bloomBox #bloomMute{padding-inline:10px;font-size:12px}#bloomBox #bloomStatus:empty{display:none}#bloomBox video#bloomFilm{height:clamp(120px,calc(92dvh - 259px),520px)}
 @media print{#bloomLink,#bloomBox{display:none!important}}
 html:has(#bloomBox[open]){overflow:hidden}
 #bloomBox{background:radial-gradient(ellipse at top right,#33152b,transparent 45%),#08080f;color:#fff2f8;width:min(94vw,470px);max-width:94vw;max-height:94dvh;border:1px solid #ffb0d849;border-radius:23px;margin:auto;padding:0;overflow:auto;box-shadow:0 12px 95px #fa52b72b;font:14px/1.4 system-ui;overscroll-behavior:contain}
@@ -306,18 +306,18 @@ html:has(#bloomBox[open]){overflow:hidden}
 #bloomBox progress{accent-color:#ffa7d2;height:5px;width:100%;flex:1}
 #bloomBox #bloomStatus{font:12px monospace;color:#f1bbd9;max-width:none}
 </style>
-<a id="bloomLink" href="bouquet.mp4" aria-haspopup="dialog" aria-controls="bloomBox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7C11 0 3 1 6 5q1 2 6 2c1-7 9-6 6-2q-1 2-6 2Z"/></svg><span>A small gift for you</span></a>
+
 <dialog id="bloomBox" aria-labelledby="bloomTitle">
 <div class="bloomBar"><h2 id="bloomTitle">A small gift for you</h2><button id="bloomClose" aria-label="Close gift" autofocus>×</button></div>
-<video id="bloomFilm" preload="none" muted playsinline aria-label="Glowing letters form a bouquet of pink, gold and violet flowers tied with a ribbon."></video>
+<video id="bloomFilm" preload="none" playsinline aria-label="Glowing letters form a bouquet of pink, gold and violet flowers tied with a ribbon."></video>
 <pre id="bloomCode" aria-hidden="true"></pre>
-<div class="bloomBar"><button id="bloomPlay">Play</button><progress id="bloomTime" max="1" value="0" aria-label="Bouquet progress"></progress><span id="bloomStatus" role="status"></span></div>
+<div class="bloomBar"><button id="bloomPlay">Play</button><button id="bloomMute">Mute</button><progress id="bloomTime" max="1" value="0" aria-label="Bouquet progress"></progress><span id="bloomStatus" role="status"></span></div>
 </dialog>
 <script>
 (()=>{
 const el=id=>document.getElementById(id),link=el('bloomLink'),box=el('bloomBox'),film=el('bloomFilm'),code=el('bloomCode'),play=el('bloomPlay'),status=el('bloomStatus'),meter=el('bloomTime');
 const ne=()=>document.documentElement.lang==='ne',msg=(en,np)=>ne()?np:en;
-const lines=[[0,'const S = new Bouquet()'],[1.6,'S.wrap("starlight")'],[3,'S.grow("camellia")'],[4.6,'S.grow("rose")'],[6,'S.grow("lotus")'],[7.6,'S.add("golden light")'],[9,'S.grow("violet")'],[10.6,'S.tie("silk ribbon")'],[12.3,'S.attach("♡")'],[14,'S.send("you")'],[15.5,'// A little joy for you ♡']];
+const lines=[[0,'const S = new Bouquet()'],[1.6,'S.wrap("starlight")'],[3,'S.grow("camellia")'],[4.6,'S.grow("rose")'],[6,'S.grow("lotus")'],[7.6,'S.add("golden light")'],[9,'S.grow("violet")'],[10.6,'S.tie("silk ribbon")'],[12.3,'S.attach("♡")'],[13.4,'S.send("you")'],[14.35,'// Thanks for visiting my website']];
 let frame=0,previous='',failed=false;
 function draw(){
  const time=film.currentTime;
@@ -329,7 +329,10 @@ function draw(){
  }
 }
 function tick(){draw();if(box.open&&!film.paused&&!film.ended)frame=requestAnimationFrame(tick)}
+const sound=el('bloomMute');
+sound.onclick=()=>{film.muted=!film.muted;label()};
 function label(){
+ sound.textContent=film.muted?msg('Unmute','आवाज खोल्नुहोस्'):msg('Mute','मौन');
  link.lastElementChild.textContent=el('bloomTitle').textContent=msg('A small gift for you','तपाईंका लागि सानो उपहार');
  play.textContent=failed?msg('Retry','फेरि प्रयास'):film.ended?msg('Replay','फेरि हेर्नुहोस्'):film.paused?msg('Play','चलाउनुहोस्'):msg('Pause','रोक्नुहोस्')
 }
@@ -348,7 +351,7 @@ link.addEventListener('click',e=>{
 });
 film.onplaying=()=>{status.textContent='';label();cancelAnimationFrame(frame);tick()};
 film.onpause=()=>{cancelAnimationFrame(frame);label()};
-film.onended=()=>{draw();label();status.textContent=msg('For you ♡','तपाईंका लागि ♡')};
+film.onended=()=>{draw();label();status.textContent='♡'};
 film.onerror=()=>{failed=true;label();status.textContent=msg('Couldn’t load','लोड भएन')};
 play.onclick=()=>film.paused||film.ended||failed?run():film.pause();
 el('bloomClose').onclick=()=>box.close();
