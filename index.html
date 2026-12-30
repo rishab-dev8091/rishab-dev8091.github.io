@@ -280,6 +280,83 @@ html.rdOff{scroll-behavior:auto}
 
 </style>
 <button id="motionRD" type="button"><i aria-hidden="true"></i><span>Motion</span></button>
+<!-- Bouquet gift -->
+<style>
+#bloomLink{position:fixed;right:146px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:10;display:flex;gap:8px;align-items:center;min-height:46px;background:#251629f5;border:1px solid #f9acd386;border-radius:40px;box-shadow:0 6px 25px #170e2433;color:#ffe5f5;padding:10px 16px;font:600 14px/1.3 system-ui;text-decoration:none;white-space:nowrap}
+#bloomLink:hover,#bloomLink:focus-visible{background:#50223d;box-shadow:0 0 22px #ff84c348}
+#bloomLink svg{width:19px;height:19px;color:#ffaad5}
+@media(max-width:720px){#bloomLink{right:66px;font-size:12px;min-height:44px;padding:9px 11px;gap:6px}}
+@media(max-width:480px){#bloomLink{right:10px;bottom:calc(69px + env(safe-area-inset-bottom))}}
+@media print{#bloomLink,#bloomBox{display:none!important}}
+html:has(#bloomBox[open]){overflow:hidden}
+#bloomBox{background:radial-gradient(ellipse at top right,#33152b,transparent 45%),#08080f;color:#fff2f8;width:min(94vw,470px);max-width:94vw;max-height:94dvh;border:1px solid #ffb0d849;border-radius:23px;margin:auto;padding:0;overflow:auto;box-shadow:0 12px 95px #fa52b72b;font:14px/1.4 system-ui;overscroll-behavior:contain}
+#bloomBox::backdrop{background:#030611ca;backdrop-filter:blur(9px)}
+#bloomBox .bloomBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:10px 16px}
+#bloomBox h2{font:italic 25px/1.2 Georgia,serif;letter-spacing:-.025em;color:#ffe3f2;margin:0}
+#bloomBox button{position:static;color:#ffe2f1;cursor:pointer;background:#ffffff09;border:1px solid #ffdae536;border-radius:24px;height:40px;width:auto;padding:0 15px;font:600 13px system-ui}
+#bloomBox button:hover{background:#532744}
+#bloomBox #bloomClose{font:24px Arial;width:40px;padding:0}
+#bloomBox video{width:100%;height:clamp(135px,calc(92dvh - 232px),520px);object-fit:contain;background:#000;display:block;margin:0;border-radius:0;aspect-ratio:auto}
+#bloomBox pre{background:#100e18;padding:13px 18px;border-block:1px solid #ffffff12;font:clamp(11px,3vw,14px)/1.65 ui-monospace,Consolas,monospace;color:#ebdeff;white-space:pre;min-height:7em;margin:0;overflow:hidden;text-align:left}
+#bloomBox pre span{font:inherit;max-width:none;text-align:left}
+#bloomBox .bFn{color:#ff90c6}#bloomBox .bStr{color:#7bf4cf}
+#bloomBox pre:after{content:"";display:inline-block;background:#ff93d4;width:7px;height:1em;vertical-align:middle}
+.rdOn #bloomBox[open] pre:after{animation:bCaret .95s steps(2) infinite}
+@keyframes bCaret{50%{opacity:0}}
+#bloomBox progress{accent-color:#ffa7d2;height:5px;width:100%;flex:1}
+#bloomBox #bloomStatus{font:12px monospace;color:#f1bbd9;max-width:none}
+</style>
+<a id="bloomLink" href="bouquet.mp4" aria-haspopup="dialog" aria-controls="bloomBox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7C11 0 3 1 6 5q1 2 6 2c1-7 9-6 6-2q-1 2-6 2Z"/></svg><span>A small gift for you</span></a>
+<dialog id="bloomBox" aria-labelledby="bloomTitle">
+<div class="bloomBar"><h2 id="bloomTitle">A small gift for you</h2><button id="bloomClose" aria-label="Close gift" autofocus>×</button></div>
+<video id="bloomFilm" preload="none" muted playsinline aria-label="Glowing letters form a bouquet of pink, gold and violet flowers tied with a ribbon."></video>
+<pre id="bloomCode" aria-hidden="true"></pre>
+<div class="bloomBar"><button id="bloomPlay">Play</button><progress id="bloomTime" max="1" value="0" aria-label="Bouquet progress"></progress><span id="bloomStatus" role="status"></span></div>
+</dialog>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),link=el('bloomLink'),box=el('bloomBox'),film=el('bloomFilm'),code=el('bloomCode'),play=el('bloomPlay'),status=el('bloomStatus'),meter=el('bloomTime');
+const ne=()=>document.documentElement.lang==='ne',msg=(en,np)=>ne()?np:en;
+const lines=[[0,'const S = new Bouquet()'],[1.6,'S.wrap("starlight")'],[3,'S.grow("camellia")'],[4.6,'S.grow("rose")'],[6,'S.grow("lotus")'],[7.6,'S.add("golden light")'],[9,'S.grow("violet")'],[10.6,'S.tie("silk ribbon")'],[12.3,'S.attach("♡")'],[14,'S.send("you")'],[15.5,'// A little joy for you ♡']];
+let frame=0,previous='',failed=false;
+function draw(){
+ const time=film.currentTime;
+ meter.value=film.duration?time/film.duration:0;
+ const text=lines.filter(([at])=>at<=time).slice(-3).map(([at,line])=>document.documentElement.classList.contains('rdOff')?line:line.slice(0,Math.floor((time-at)*22)+1)).join('\n');
+ if(previous===text)return;previous=text;code.replaceChildren();
+ for(const part of text.split(/("[^"]*"?|\/\/[^\n]*|\b(?:new|const|grow|wrap|add|tie|attach|send|Bouquet)\b)/g)){
+ const node=document.createElement('span');node.textContent=part;node.className=/^["/]/.test(part)?'bStr':/^[a-zA-Z]+$/.test(part)?'bFn':'';code.append(node)
+ }
+}
+function tick(){draw();if(box.open&&!film.paused&&!film.ended)frame=requestAnimationFrame(tick)}
+function label(){
+ link.lastElementChild.textContent=el('bloomTitle').textContent=msg('A small gift for you','तपाईंका लागि सानो उपहार');
+ play.textContent=failed?msg('Retry','फेरि प्रयास'):film.ended?msg('Replay','फेरि हेर्नुहोस्'):film.paused?msg('Play','चलाउनुहोस्'):msg('Pause','रोक्नुहोस्')
+}
+label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+function run(){
+ if(failed){failed=false;film.load()}
+ if(film.ended)film.currentTime=0;
+ film.play().catch(()=>{if(box.open&&!failed){label();status.textContent=msg('Press play','चलाउनुहोस्')}})
+}
+link.addEventListener('click',e=>{
+ if(!box.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();box.showModal();status.textContent=msg('Loading…','लोड हुँदैछ…');
+ if(!film.hasAttribute('src'))film.src=link.href;
+ else film.currentTime=0;
+ draw();run()
+});
+film.onplaying=()=>{status.textContent='';label();cancelAnimationFrame(frame);tick()};
+film.onpause=()=>{cancelAnimationFrame(frame);label()};
+film.onended=()=>{draw();label();status.textContent=msg('For you ♡','तपाईंका लागि ♡')};
+film.onerror=()=>{failed=true;label();status.textContent=msg('Couldn’t load','लोड भएन')};
+play.onclick=()=>film.paused||film.ended||failed?run():film.pause();
+el('bloomClose').onclick=()=>box.close();
+box.onclick=e=>{if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}};
+box.onclose=()=>{film.pause();cancelAnimationFrame(frame);link.focus({preventScroll:true})};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&box.open)film.pause()})
+})();
+</script>
 <canvas id="skyRD" aria-hidden="true"></canvas><div id="glowRD" aria-hidden="true"></div>
 <button id="launchRD" aria-label="Open arcade" aria-haspopup="dialog"><svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M7 4h10q4 0 5 10t-6-1H8q-7 11-6 1T7 4Z"/><path d="M6 9h4M8 7v4m7-1h.2M18 8h.2"/></svg><span>Arcade</span></button>
 <dialog id="playRD" lang="en" aria-labelledby="titleRD"><div class="bar"><div><div class="tag">RD  /  FIELD BREAK</div><h2 id="titleRD">Arcade</h2></div><button id="exitRD" aria-label="Close arcade">×</button></div><div id="stageRD"></div></dialog>
