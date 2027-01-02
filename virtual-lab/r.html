@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob: https://webr.r-wasm.org; connect-src https://webr.r-wasm.org blob:; worker-src blob:; style-src 'unsafe-inline'">
+<title>Helix R sandbox</title>
+<script type="module">
+if(self!==parent){
+ const emit=m=>parent.postMessage(String(m).slice(0,32000),'*')
+ onmessage=async e=>{
+ if(e.source!==parent||typeof e.data!=='string')return
+ onmessage=null
+ try{
+ let {WebR,ChannelType}=await import('https://webr.r-wasm.org/v0.5.4/webr.mjs')
+ let webR=new WebR({baseUrl:'https://webr.r-wasm.org/v0.5.4/',channelType:ChannelType.PostMessage});await webR.init()
+ let sh=await new webR.Shelter(),answer=await sh.captureR(e.data,{withAutoprint:true,captureGraphics:false})
+ emit(answer.output.map(z=>typeof z.data==='string'?z.data:z.type).join('\n')||'Finished. Use print() for output.')
+ await sh.purge();webR.close()
+ }catch(err){emit(String(err))}
+ }
+ emit('HELIX_READY')
+}
+</script>
