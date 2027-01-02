@@ -43,7 +43,8 @@ const rand=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296)
 const rnd=(a,b)=>lerp(a,b,rand()),pick=a=>a[floor(rand()*a.length)]
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z)
 const night=location.hash==='#secrets',start3D=night||location.hash==='#kathmandu'
-const title=night?'Forgotten Secrets of Nepal':'Kathmandu · 700 Years Ago'
+const neNum=n=>String(n).replace(/[0-9]/g,d=>'०१२३४५६७८९'[d])
+const title=night?'नेपालका हराएका रहस्य':'काठमाडौं · ७०० वर्षअघि'
 const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0
 const low=touch||innerWidth<740
 const screen=$('world3d'),modal=$('dialog')
@@ -148,7 +149,7 @@ function init(){
  skyWorld()
  if(night)valley();else city()
  squeeze(base);squeeze(arch);squeeze(treeBase)
- player=person(0,0,'arun',night?0x214467:0xa62f23,true)
+ player=person(0,0,'rishab',night?0x214467:0xa62f23,true)
  light=new T.PointLight(0xff9736,night?3:.45,5,1.25);scene.add(light)
  lantern=makeLamp(player.arms[1].lower,0,-.46,.13,.7)
  player.position.set(state.x,ground(state.x,state.z),state.z);yaw=state.yaw;player.rotation.y=pi+yaw
@@ -225,7 +226,7 @@ function person(x,z,id,c,hero=false){
  oval(head,hair,-.115,.16,.097,.13,.07,.098).rotation.z=.38
  for(let i of [-1,1]){
   oval(head,skin,i*.205,-.02,0,.05,.064,.046)
-  if(woman||hero)oval(head,gold,i*.216,-.085,.021,.02,.036,.022)
+  if(woman)oval(head,gold,i*.216,-.085,.021,.02,.036,.022)
   let eye=group(head,i*.083,.003,.186)
   eye.rotation.y=i*.34;p.eyes.push(eye)
   oval(eye,0x422427,0,0,0,.026,.031,.014)
@@ -242,6 +243,11 @@ function person(x,z,id,c,hero=false){
   drum(head,old?brass:0xad3227,0,.211,-.028,.237,.24,.034,9)
   oval(head,old?0xb9ada3:hair,0,-.186,-.009,.186,.133,.164)
   for(let i of [-1,1])oval(head,old?0xd8c9b3:hair,.054*i,-.081,.183,.068,.027,.022).rotation.z=-i*.2
+ }else if(hero){
+  // Rishab's short, swept hair and copper tika.
+  for(let n=0;n<6;n++)oval(head,hair,-.164+n*.06,.19+.044*sin(n*.75),.058,.086,.093,.125).rotation.z=-.35
+  oval(head,0xbe2e20,0,.107,.175,.016,.031,.013)
+  for(const side of [-1,1])oval(head,hair,.182*side,.052,.004,.046,.087,.084)
  }else{
   oval(head,hair,0,.289,-.125,.139,.143,.14)
   drum(head,accent,0,.233,-.099,.139,.129,.043)
@@ -260,7 +266,13 @@ function person(x,z,id,c,hero=false){
    box(seg,night?0x244469:0xb12119,0,-.073,-.025,w,.164,.057)
    for(let side of [-1,1])box(seg,brass,side*(w/2-.038),-.073,-.061,.022,.163,.013)
    if(i===5)box(seg,brass,0,-.116,-.061,w,.027,.013)
-   if(i===2)box(seg,gold,0,0,-.062,.126,.126,.014).rotation.z=pi/4
+   if(i===2){
+    const badge=painted(128,c=>{
+     c.fillStyle='#ffdf99';c.font='bold 73px Georgia, serif';c.textAlign='center';c.fillText('RD',64,88)
+    })
+    const crest=shape(seg,new T.PlaneGeometry(.32,.32),basic(0xffffff,{map:badge,transparent:true,depthWrite:false}),0,-.065,-.076)
+    crest.rotation.y=pi
+   }
    p.cape.push(seg);last=seg
   }
   const belt=box(body,0x754328,0,.37,.183,.071,.598,.039);belt.rotation.z=-.69
@@ -516,7 +528,7 @@ function city(){
 }
 
 
-const shrines=[[-9,-18],[8,-22],[-4,-31]],runeNames=['Sun','Mountain','Moon']
+const shrines=[[-9,-18],[8,-22],[-4,-31]],runeNames=['सूर्य','हिमाल','चन्द्रमा']
 const stones=[[0,-41.5],[-.6,-44.3],[.4,-47.1],[.6,-49.9],[0,-52.7]]
 const wheelPos=[[-6,-64],[6,-70],[-5,-76]]
 function bridgeY(z){return z<=8&&z>=-10?-.98*cos((z+1)*pi/18):0}
@@ -622,7 +634,7 @@ function valley(){
 
 // Audio. Decode the dialogue banks once. Subtitles, mouth shapes and camera cuts
 // use the same playback clock as the corresponding sample range.
-const music=new Audio(`art/track${+night}.mp3`)
+const music=new Audio(`art/panche${+night}.mp3`)
 music.loop=true
 let mute=false,ac,master,wind,mix,noise,spoken,sayList=[],sayNext,startSec=0,duration=1,mouth=0,activeLine=null,partner=null
 const voices={}
@@ -640,8 +652,8 @@ function initSound(){
    const n=ac.createBufferSource();n.buffer=noise;n.loop=true
    const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=night?445:930
    wind=ac.createGain();wind.gain.value=.028;n.connect(fl).connect(wind).connect(master);n.start()
-   for(const name of night?['dawa','arun','luma']:['maya','arun','kiran']){
-    voices[name]=fetch('art/'+name+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(()=>null)
+   for(const name of night?['dawa','rishab','luma']:['maya','rishab','kiran']){
+    voices[name]=fetch('art/ne-'+name+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(()=>null)
    }
   }catch{ac=null}
  }
@@ -651,11 +663,11 @@ function initSound(){
 function syncAudio(){
  const silent=mute||document.hidden||mode==='menu'||!start3D
  if(master)master.gain.value=silent?0:.76
- const volume=mode==='talk'?.09:night?.36:.45
+ const volume=mode==='talk'?.064:night?.30:.36
  if(mix)mix.gain.setTargetAtTime(volume,ac.currentTime,.14)
  else music.volume=volume
  if(silent)music.pause();else if(music.paused)music.play().catch(()=>{})
- all('[data-do="sound"]').forEach(b=>{b.innerHTML=icon(mute?'mute':'sound');b.title=mute?'Turn sound on':'Mute';b.setAttribute('aria-label',b.title)})
+ all('[data-do="sound"]').forEach(b=>{b.innerHTML=icon(mute?'mute':'sound');b.title=mute?'आवाज खोल्नुहोस्':'आवाज बन्द गर्नुहोस्';b.setAttribute('aria-label',b.title)})
 }
 function effect(type){
  if(!ac||mute)return
@@ -698,8 +710,8 @@ async function line(replay=false){
   syncAudio();sayNext?.();updateQuest();save();return
  }
  let row=speechData[activeKey], [id,words,offset,len]=row
- speaker=id==='arun'?player:partner
- $('speaker').textContent=id[0].toUpperCase()+id.slice(1)+(id==='luma'&&!partner?' · Echo':'')
+ speaker=id==='rishab'?player:partner
+ $('speaker').textContent=({rishab:'ऋषभ देव',maya:'माया',kiran:'किरण',luma:'लुमा',dawa:'दावा'})[id]+(id==='luma'&&!partner?' · प्रतिध्वनि':'')
  $('words').textContent=words;$('progress').style.transform='scaleX(0)'
  if(partner){
   const a=atan2(player.position.x-partner.position.x,player.position.z-partner.position.z)
@@ -711,7 +723,7 @@ async function line(replay=false){
  duration=len;activeLine=row;startSec=ac?.currentTime||0;fallbackTime=clock
  if(buf&&ac&&ac.state==='running'){
   spoken=ac.createBufferSource();spoken.buffer=buf;spoken.connect(master);spoken.start(startSec,offset,len)
- }else if(!mute)tell('Voice unavailable · Subtitles on',2)
+ }else if(!mute)tell('आवाज उपलब्ध भएन। संवाद पढ्नुहोस्।',2)
 }
 let activeKey,fallbackTime=0
 function conversation(){
@@ -722,10 +734,10 @@ function conversation(){
  if(t>duration+.225)line()
 }
 function objective(){
- if(state.ending)return 'Journey complete · Explore freely'
+ if(state.ending)return 'यात्रा पूरा भयो · घुम्नुहोस्'
  const i=state.stage
- if(!night)return ['Speak with Maya','Fill the jug at the fountain','Deliver the water to Kiran',`Gather cotton wicks · ${state.rings.length}/3`,'Return to Maya',`Light the braziers · ${state.rings.length}/4`,'Ring the temple bell'][i]
- return ['Speak with Dawa','Cross the suspension bridge',`Wake the ${runeNames[state.shrine]} shrine · ${state.shrine}/3`,'Jump across the cave pool',`Align the three moons · ${state.wheels.filter(v=>v===2).length}/3`,'Find Luma at the temple'][i]
+ if(!night)return ['मायासँग कुरा गर्नुहोस्','धारामा पानी भर्नुहोस्','किरणलाई पानी दिनुहोस्',`कपासका बत्ती बटुल्नुहोस् · ${state.rings.length}/3`,'मायाकहाँ फर्कनुहोस्',`बत्ती बाल्नुहोस् · ${state.rings.length}/4`,'मन्दिरको घण्टी बजाउनुहोस्'][i]
+ return ['दावासँग कुरा गर्नुहोस्','झोलुङ्गे पुल तर्नुहोस्',`${runeNames[state.shrine]}को थानमा बत्ती बाल्नुहोस् · ${state.shrine}/3`,'ढुङ्गामा हाम फाल्दै तर्नुहोस्',`तीनै चन्द्रमा मिलाउनुहोस् · ${state.wheels.filter(v=>v===2).length}/3`,'मन्दिरमा लुमालाई खोज्नुहोस्'][i]
 }
 let goals=[],current=null,lockGoal=null
 function updateQuest(){
@@ -733,49 +745,49 @@ function updateQuest(){
  goals=[]
  function goal(x,z,label,id=0,h=2.55){goals.push({x,z,label,id,h})}
  if(!night){
-  if(stage===0||stage===4)goal(1,10,'Talk to Maya')
-  if(stage===1)goal(-14,4,'Fill the jug',0,3.36)
-  if(stage===2)goal(15,3.4,'Talk to Kiran')
-  if(stage===3)stands.forEach(([x,z],i)=>{if(!state.rings.includes(i))goal(x,z+2.1,'Take wick',i,2.14)})
-  if(stage===5)bowls.forEach(([x,z],i)=>{if(!state.rings.includes(i))goal(x,z,'Light brazier',i,2.14)})
-  if(stage===6)goal(0,-5,'Ring the bell',0,3.85)
+  if(stage===0||stage===4)goal(1,10,'मायासँग बोल्नुहोस्')
+  if(stage===1)goal(-14,4,'पानी भर्नुहोस्',0,3.36)
+  if(stage===2)goal(15,3.4,'किरणसँग बोल्नुहोस्')
+  if(stage===3)stands.forEach(([x,z],i)=>{if(!state.rings.includes(i))goal(x,z+2.1,'बत्ती लिनुहोस्',i,2.14)})
+  if(stage===5)bowls.forEach(([x,z],i)=>{if(!state.rings.includes(i))goal(x,z,'बत्ती बाल्नुहोस्',i,2.14)})
+  if(stage===6)goal(0,-5,'घण्टी बजाउनुहोस्',0,3.85)
   braz.forEach((a,i)=>a.visible=stage>5||stage===5&&state.rings.includes(i))
  }else{
   gate.visible=stage<3||gateLift>clock;luma.visible=luma.shadow.visible=stage>=5
   helper.visible=state.miss>=3||state.slow
-  if(stage===0)goal(-1.36,11,'Talk to Dawa')
-  if(stage===1)goal(0,-11,'Cross the bridge')
-  if(stage===2)shrines.forEach(([x,z],i)=>{if(i>=state.shrine)goal(x,z,'Wake '+runeNames[i],i,3.54)})
-  if(stage===3)goal(0,-56,'Cross the pool')
-  if(stage===4)wheelPos.forEach(([x,z],i)=>{if(state.wheels[i]!==2)goal(x,z,'Turn wheel',i,3.11)})
-  if(stage===5)goal(0,-81,'Talk to Luma')
+  if(stage===0)goal(-1.36,11,'दावासँग बोल्नुहोस्')
+  if(stage===1)goal(0,-11,'पुल तर्नुहोस्')
+  if(stage===2)shrines.forEach(([x,z],i)=>{if(i>=state.shrine)goal(x,z,runeNames[i]+'को बत्ती बाल्नुहोस्',i,3.54)})
+  if(stage===3)goal(0,-56,'पोखरी तर्नुहोस्')
+  if(stage===4)wheelPos.forEach(([x,z],i)=>{if(state.wheels[i]!==2)goal(x,z,'चक्र घुमाउनुहोस्',i,3.11)})
+  if(stage===5)goal(0,-81,'लुमासँग बोल्नुहोस्')
   shrineLights.forEach((l,i)=>l.visible=i<state.shrine)
   wheels.forEach((o,i)=>o.material=icons3[state.wheels[i]])
  }
  lantern.visible=night?stage>=1:stage>=3
  stash.forEach(({g,type,i})=>g.visible=type==='coin'?!state.loot.includes(i):stage===3&&!state.rings.includes(i))
- $('goal3').textContent=objective()
- $('medals').innerHTML=icon('coin')+`${state.loot.length} / 5`
+ $('goal3').textContent=neNum(objective())
+ $('medals').innerHTML='<span>ऋषभ</span>'+icon('coin')+`${neNum(state.loot.length)} / ५`
  save()
 }
 function setStage(n,msg){state.stage=n;state.rings=[];t0=0;updateQuest();if(msg)tell(msg,4)}
 function interact(){
  if(mode==='talk'){line();return}
  if(mode!=='play')return
- if(!near){tell(state.ending?'You can explore freely or restart from the menu.':'Move closer to the gold marker');return}
+ if(!near){tell(state.ending?'अब घुम्नुहोस् वा मेनुबाट फेरि खेल्नुहोस्।':'सुनौलो सङ्केतको नजिक जानुहोस्');return}
  let {id}=near
  const i=state.stage
  actionTime=clock+.43;resetInput()
  if(!night){
   if(i===0)talk(maya,'m0 m1 a0 m2',()=>setStage(1))
-  if(i===1){effect('water');setStage(2,'Water collected')}
+  if(i===1){effect('water');setStage(2,'पानी भरियो')}
   if(i===2)talk(kiran,'a1 k0 k1 a2 k2 k3',()=>setStage(3))
   if(i===3){
    effect('gain');state.rings.push(id)
-   if(state.rings.length===3)setStage(4,'All three wicks collected')
+   if(state.rings.length===3)setStage(4,'तीनै बत्ती भेटिए')
    else updateQuest()
   }
-  if(i===4)talk(maya,'m3 m4',()=>setStage(5,'The timer starts at the first flame'))
+  if(i===4)talk(maya,'m3 m4',()=>setStage(5,'पहिलो बत्ती बालेपछि समय सुरु हुन्छ'))
   if(i===5){
    if(!t0)t0=clock
    effect('gain');state.rings.push(id)
@@ -790,14 +802,14 @@ function interact(){
   if(i===0)talk(dawa,'a4 d0 d1 d2 d3',()=>setStage(1))
   if(i===2){
    if(id===state.shrine){
-    state.shrine++;effect('gain');tell(runeNames[id]+' awakened')
+    state.shrine++;effect('gain');tell(runeNames[id]+'को बत्ती बल्यो')
     if(state.shrine===3){gateLift=clock+1.75;setStage(3);talk(null,'a6 l0 l1',null)}
-   }else{state.shrine=0;effect('fail');tell('The light fades. Sun, mountain, then moon.',4)}
+   }else{state.shrine=0;effect('fail');tell('बत्ती निभ्यो। पहिले सूर्य, त्यसपछि हिमाल अनि चन्द्रमा।',4)}
    updateQuest()
   }
   if(i===4){
    state.wheels[id]=(state.wheels[id]+1)%3;wheels[id].parent.rotation.y=-tau;effect('gain');updateQuest()
-   if(state.wheels.every(t=>t===2))setStage(5,'The archive opens')
+   if(state.wheels.every(t=>t===2))setStage(5,'अभिलेखालय खुल्यो')
   }
   if(i===5)talk(luma,'l3 a7 l4 l5',()=>choose())
  }
@@ -808,15 +820,15 @@ function triggers(){
  const x=player.position.x,z=player.position.z
  const s=state.stage
  if(night&&s===3&&z< -34&&z> -39&&tilt<.37)tilt=lerp(tilt,.43,.058)
- if(night&&s===1&&z<=-10.15){setStage(2);talk(null,'a5',()=>tell('Sun → Mountain → Moon',6))}
+ if(night&&s===1&&z<=-10.15){setStage(2);talk(null,'a5',()=>tell('सूर्य → हिमाल → चन्द्रमा',6))}
  if(night&&s===3&&z< -55&&grounded){tilt=.17;setStage(4);talk(null,'l2',null)}
  for(let a of stash)if(a.type==='coin'&&a.g.visible&&hypot(a.x-x,a.z-z)<1.17){
-  state.loot.push(a.i);effect('gain');tell(state.loot.length===5?'All five keepsakes · A new ending unlocked':'Keepsake found');updateQuest()
+  state.loot.push(a.i);effect('gain');tell(state.loot.length===5?'पाँचै चिनो भेटिए। नयाँ अन्त्य रोज्न मिल्छ।':'चिनो भेटियो');updateQuest()
  }
  if(t0&&!state.slow){
   let remaining=ceilTime()
-  $('time').textContent=remaining+' s'
-  if(remaining<=0){state.rings=[];t0=0;updateQuest();tell('The flames went out. Try again, or turn on Relaxed play in the menu.',5)}
+  $('time').textContent=neNum(remaining)+' से.'
+  if(remaining<=0){state.rings=[];t0=0;updateQuest();tell('बत्ती निभे। फेरि कोसिस गर्नुहोस् वा मेनुमा सजिलो खेल छान्नुहोस्।',5)}
  }else $('time').textContent=''
 }
 function ceilTime(){return Math.ceil((touch?49:33)-(clock-t0))}
@@ -871,7 +883,7 @@ function move(dt){
   else grounded=false
   if(p.y< -1.05){
    effect('water');state.miss++;p.set(0,0,-39.1);jumpY=0;airTime=0;grounded=true;velocity.set(0,0,0);yaw=0;tilt=.46;resetInput()
-   tell(state.miss>=3?'A path of stone rises out of the water':'Try a running jump from the edge',3)
+   tell(state.miss>=3?'पानीबाट ढुङ्गाको बाटो निस्कियो':'किनाराबाट दौडेर हाम फाल्नुहोस्',3)
    updateQuest()
   }
  }else{p.y=level;airTime=0}
@@ -953,7 +965,7 @@ function marker(){
   b.firstChild.style.transform=`rotate(${atan2(back,side)}rad)`;b.firstChild.textContent='➤'
  }else{b.firstChild.style.transform='';b.firstChild.textContent='◆'}
  b.style.transform=`translate3d(${round(x)}px,${round(y)}px,0) translate(-50%,-50%)`
- b.lastChild.textContent=near?'':round(d)+' m'
+ b.lastChild.textContent=near?'':neNum(round(d))+' मि.'
  b.hidden=!!near&&d<1.4
 }
 function pInCave(){return abs(player.position.z+47)<19}
@@ -989,7 +1001,7 @@ function animate(t){
  else{light.position.copy(p);light.position.y+=2;light.intensity=night?2:.1}
  for(let a of particles){a.position.set(p.x*.63,0,p.z);a.rotation.y=clock*.025;const attr=a.geometry.attributes.position;for(let i=0;i<attr.count;i++)attr.setY(i,(11+attr.getY(i)+dt*(night?-.53:.32))%11);attr.needsUpdate=true}
  if(toastEnd<clock)$('message').classList.remove('on')
- $('place3').textContent=night?(p.z>8?'High pass':p.z> -10?'The crossing':p.z> -36?'Whispering Pines':p.z> -59?'Mirror Cave':'Moon Archive'):(p.x< -10?'Fountain Court':p.x>10&&p.z> -2&&p.z<9?'Potter’s Yard':p.z< -6?'Cloth Bazaar':'Temple Square')
+ $('place3').textContent=night?(p.z>8?'हिमाली भञ्ज्याङ':p.z> -10?'झोलुङ्गे पुल':p.z> -36?'सल्लाघारी':p.z> -59?'ऐना गुफा':'चन्द्र अभिलेखालय'):(p.x< -10?'धारा चोक':p.x>10&&p.z> -2&&p.z<9?'कुमाल टोल':p.z< -6?'कपडा बजार':'मन्दिर चोक')
  if(clock>13||state.stage>0)$('tips').hidden=true
  follow(dt);marker();renderer.render(scene,camera)
 }
@@ -1011,41 +1023,41 @@ function resume(){
  modal.close();mode=start3D?'play':'lobby';syncAudio()
 }
 function help(){
- panel('Tales of Nepal','Controls',`<p>${touch?'Drag the left stick to walk. Push it to the edge to run. Drag the scene to look around, tap the up arrow to jump, and tap an action when you get close.':'Use WASD or the arrows to walk. Hold Shift to run and press Space to jump. Drag to look around, or turn with Q and E. Press F to interact.'}</p><p>Follow the gold marker. Collect five keepsakes to unlock a hidden ending. Use the map to find places and see your next objective.</p><p class="fine">English voices and subtitles · Progress saves in this browser. Both adventures are fictional.</p>`,button('resume',start3D?'Back to game':'Got it','primary'))
+ panel('नेपालका कथा','कसरी खेल्ने',`<p>${touch?'हिँड्न बायाँपट्टिको गोलो बटन तान्नुहोस्। दौडन छेउसम्म तान्नुहोस्। वरिपरि हेर्न पर्दा तान्नुहोस्। हाम फाल्न माथिको तीर र नजिक पुगेर काम गर्न देखिएको बटन थिच्नुहोस्।':'हिँड्न WASD वा तीर, दौडन Shift र हाम फाल्न Space थिच्नुहोस्। हेर्न माउस तान्नुहोस् वा Q र E थिच्नुहोस्। बोल्न वा सामान लिन F थिच्नुहोस्।'}</p><p>सुनौलो सङ्केत पछ्याउनुहोस्। पाँचवटा चिनो भेटेपछि गोप्य अन्त्य रोज्न सक्नुहुन्छ। बाटो र अबको काम नक्सामा हेर्नुहोस्।</p><p class="fine">नेपाली आवाज र संवाद · प्रगति यही ब्राउजरमा सुरक्षित हुन्छ। दुवै कथा काल्पनिक हुन्।</p>`,button('resume',start3D?'खेलमा फर्कनुहोस्':'बुझेँ','primary'))
 }
 function pause(){
  save()
- panel(title,'Paused',`<div class="choices">${button('resume','Resume','primary')}${button('atlas','Quest map')}${button('guide','Controls')}${button('ease','Relaxed play · '+(state.slow?'On':'Off'))}${button('quality','Graphics · '+(quality<1?'Performance':'Quality'))}${button('home','Both games')}</div><p class="fine">Relaxed play removes the fire timer and adds a path across the cave pool. ${canSave?'Progress saved in this browser.':'Saving is unavailable.'}</p>`,button('reset','Restart story','textlink'))
+ panel(title,'खेल रोकिएको छ',`<div class="choices">${button('resume','खेल जारी राख्नुहोस्','primary')}${button('atlas','नक्सा र सङ्केत')}${button('guide','कसरी खेल्ने')}${button('ease','सजिलो खेल · '+(state.slow?'चालु':'बन्द'))}${button('quality','दृश्य · '+(quality<1?'छिटो':'उच्च गुणस्तर'))}${button('home','दुवै खेल')}</div><p class="fine">सजिलो खेलमा बत्ती बाल्न समयको सीमा हुँदैन र पोखरी तर्न बाटो खुल्छ। ${canSave?'प्रगति यही ब्राउजरमा सुरक्षित छ।':'प्रगति सुरक्षित गर्न सकिएन।'}</p>`,button('reset','फेरि सुरु गर्नुहोस्','textlink'))
 }
 function atlas(){
- const towns=night?[[0,14,'High pass'],[0,-19,'Pines'],[0,-46,'Cave'],[0,-76,'Archive']]:[[0,-11,'Temple'],[-14,4,'Fountain'],[15,3,'Potter'],[2,12,'Square']]
- const hint=night?['Find the keeper beside the bridge.','Run down the centre of the bridge.','Wake the shrines in order. Sun, mountain, moon. The gold marker points to the next shrine in the sequence.','Jump from the edge of each stone. Turn on Relaxed play in the menu for a dry path.','Face each wheel and turn it until you see a crescent moon.','Meet your sister by the temple.'][state.stage]:['Maya is beside the temple road.','The fountain is west of the square.','Find the potter across the square to the east.','Look for the red canopies at three different stalls.','Return to the woman by the temple road.','Visit all four braziers. Run between them, or turn on Relaxed play in the menu.','Ring the gold bell in front of the temple.'][state.stage]
+ const towns=night?[[0,14,'हिमाली भञ्ज्याङ'],[0,-19,'सल्लाघारी'],[0,-46,'गुफा'],[0,-76,'अभिलेखालय']]:[[0,-11,'मन्दिर'],[-14,4,'धारा'],[15,3,'कुमाल टोल'],[2,12,'चोक']]
+ const hint=night?['पुलको छेउमा दावालाई खोज्नुहोस्।','पुलको बीचबाट दौडनुहोस्।','सूर्य, हिमाल अनि चन्द्रमाको थानमा पालैपालो बत्ती बाल्नुहोस्। अर्को थानमा सुनौलो सङ्केत देखिन्छ।','ढुङ्गाको छेउबाट हाम फाल्नुहोस्। सजिलो खेल छानेमा बाटो खुल्छ।','अर्धचन्द्र नदेखिएसम्म हरेक चक्र घुमाउनुहोस्।','मन्दिरनजिक दिदीलाई भेट्नुहोस्।'][state.stage]:['माया मन्दिर जाने बाटोमा छिन्।','धारा चोकबाट पश्चिममा छ।','चोकको पूर्वतिर कुमाल दाइलाई खोज्नुहोस्।','रातो छाना भएका तीनवटा पसल खोज्नुहोस्।','मन्दिर जाने बाटोमा मायालाई भेट्नुहोस्।','दौडेर चारै ठाउँमा बत्ती बाल्नुहोस्। समय नपुगे सजिलो खेल छान्नुहोस्।','मन्दिरअगाडिको सुनौलो घण्टी बजाउनुहोस्।'][state.stage]
  const pt=(x,z)=>[night?158+x*8:158+x*5.6,night?20+(z+86)*2.32:143+z*5.5]
  const dots=(arr,c,r)=>arr.map(({x,z})=>{let [u,v]=pt(x,z);return `<circle cx="${u}" cy="${v}" r="${r}" fill="${c}" stroke="#12100e"/>`}).join('')
  const [x,y]=pt(player.position.x,player.position.z)
- panel('Quest map · North up',objective(),`<svg class="plan" viewBox="0 0 316 284">
+ panel('नक्सा · माथि उत्तर',neNum(objective()),`<svg class="plan" viewBox="0 0 316 284">
  <path d="${night?'M158 268V31M69 175H238M81 51H219':'M45 86H268V212H45ZM158 23V253M36 164H280'}" fill="none" stroke="#e1c88a2b" stroke-width="15"/>
  ${towns.map(([x,z,l])=>{const [u,v]=pt(x,z);return `<text x="${u}" y="${v-13}" text-anchor="middle" fill="#efe7da" font-size="12">${l}</text>`}).join('')}
  ${dots(stash.filter(a=>a.type==='coin'&&a.g.visible),'#da8644',3)}
  ${dots(goals,'#ffe88b',6)}
- <path transform="translate(${x},${y}) rotate(${-yaw*180/pi})" d="M0-10L7 8 0 5-7 8Z" fill="#79f6ff" stroke="#123740"/></svg><p class="fine">Blue arrow · You &nbsp; Gold · Quest &nbsp; Copper · Keepsakes</p><p>${state.ending?'Your journey is complete. Explore as long as you like.':hint}</p>`,button('resume','Return','primary'))
+ <path transform="translate(${x},${y}) rotate(${-yaw*180/pi})" d="M0-10L7 8 0 5-7 8Z" fill="#79f6ff" stroke="#123740"/></svg><p class="fine">निलो तीर · तपाईं &nbsp; सुनौलो · काम &nbsp; तामे · चिनो</p><p>${state.ending?'यात्रा सकियो। अब मन लागेसम्म घुम्नुहोस्।':hint}</p>`,button('resume','फर्कनुहोस्','primary'))
 }
 function choose(){
- const opts=night?[['secret','Keep the valley hidden'],['guidebook','Share the map'],['shelter','Build a refuge together']]:[['temple','Light the temple steps'],['lanes','Visit the homes first'],['legacy','Dedicate the flame to your father']]
- panel('A final choice',night?'Luma’s map':'The first flame',`<div class="choices">${opts.map(([id,l],i)=>i===2&&state.loot.length<5?'<p class="fine">Find all five keepsakes to unlock a third choice.</p>':button('end-'+id,l)).join('')}</div>`,button('resume','Explore a little longer','textlink'))
+ const opts=night?[['secret','उपत्यका गोप्य राखौँ'],['guidebook','नक्सा सबैलाई देखाऔँ'],['shelter','मिलेर पाटी बनाऔँ']]:[['temple','मन्दिरका सिँढीमा दियो बालौँ'],['lanes','पहिले घरघर जाऔँ'],['legacy','बुबाको सम्झनामा दियो बालौँ']]
+ panel('अन्तिम निर्णय',night?'लुमाको नक्सा':'पहिलो ज्योति',`<div class="choices">${opts.map(([id,l],i)=>i===2&&state.loot.length<5?'<p class="fine">तेस्रो विकल्पका लागि पाँचै चिनो खोज्नुहोस्।</p>':button('end-'+id,l)).join('')}</div>`,button('resume','अझै केही बेर घुमौँ','textlink'))
 }
 function ending(k){
  const ends={
-  secret:['The blank space','You leave the valley off the map. At dawn, two sets of footprints lead across the bridge.'],
-  guidebook:['The way home','Luma carves her map into the bridge post. Years later, a lonely traveller finds it in a snowstorm.'],
-  shelter:['A door in the snow','With the five keepsakes as your trail markers, the two of you turn the archive into a refuge for lost travellers.'],
-  temple:['A thousand lamps','From the topmost step, you see a wave of light travel through the square. Kiran saves one lamp for you.'],
-  lanes:['A light at every door','Those who could not climb the steps see the first light. All evening, neighbours carry lamps from house to house.'],
-  legacy:['The maker’s mark','Five keepsakes circle the flame. On the clay below your thumb you feel your father’s mark. You leave your own beside it.']
+  secret:['नक्सामा खाली ठाउँ','नक्सामा उपत्यका कोरिएन। बिहान पुलको हिउँमा दिदीभाइका पाइला मात्रै देखिए।'],
+  guidebook:['घर फर्कने बाटो','लुमाले पुलको खम्बामा नक्सा कुँदिन्। धेरै वर्षपछि हिमआँधीमा बाटो बिराएका एक बटुवाले त्यही नक्सा भेटे।'],
+  shelter:['हिउँमा बास','दिदीभाइले पाँचवटा चिनोले बाटो देखाइदिए। अभिलेखालय अब बाटो बिराएका बटुवाको बास बन्यो।'],
+  temple:['हजार दियो','माथिल्लो सिँढीबाट हेर्दा चोकभरि दियो बल्दै गए। किरणले एउटा दियो ऋषभका लागि छुट्याइराखेका थिए।'],
+  lanes:['घरघरमा उज्यालो','सिँढी चढ्न नसक्नेहरूले नै पहिलो उज्यालो देखे। साँझभरि छिमेकीहरूले घरघरमा दियो पुर्‍याए।'],
+  legacy:['बुबाको छाप','दियो वरिपरि पाँच चिनो थिए। माटो छाम्दा ऋषभले बुबाको छाप भेटे र सँगै आफ्नो छाप पनि लगाए।']
  }
  state.ending=k;state.stage=7;state.rings=[];updateQuest()
  const [name,body]=ends[k]
- panel('Journey complete',name,`<div class="vista"><img alt="" src="art/end${+night}.webp"></div><p>${body}</p><p class="fine">${state.loot.length} of 5 keepsakes</p>`,button('resume','Explore')+button('reset','Restart')+button('home','Both games','primary'))
+ panel('यात्रा पूरा भयो',name,`<div class="vista"><img alt="" src="art/end${+night}.webp"></div><p>${body}</p><p class="fine">${neNum(state.loot.length)} / ५ चिनो</p>`,button('resume','घुम्नुहोस्')+button('reset','फेरि खेल्नुहोस्')+button('home','दुवै खेल','primary'))
 }
 function resetInput(){for(let k in keys)keys[k]=false;velocity.set(0,0,0);stick.x=stick.y=0;padRun=false;buffer=0;drag=null;padId=null;$('stick').firstChild.style.transform=''}
 let drag=null,padId=null
@@ -1096,7 +1108,7 @@ document.addEventListener('click',e=>{
  if(a==='guide')help()
  if(a==='pause')pause()
  if(a==='resume')resume()
- if(a==='home'){if(player)save();location.assign(location.pathname+'?play=3d')}
+ if(a==='home'){if(player)save();location.assign(location.pathname+'?v=4')}
  if(a==='atlas')atlas()
  if(a==='ease'){state.slow=!state.slow;t0=state.slow?0:!night&&state.stage===5&&state.rings.length?clock:0;updateQuest();pause()}
  if(a==='quality'){quality=quality<1?1.25:.73;renderer.shadowMap.enabled=quality>=1;renderer.shadowMap.needsUpdate=true;resize();pause()}
@@ -1105,7 +1117,7 @@ document.addEventListener('click',e=>{
  if(a==='use')interact()
  if(a==='skip')line()
  if(a==='repeat')line(true)
- if(a==='reset')panel('Restart',title,'<p>Clear the current adventure and return to the beginning?</p>',button('resume','Cancel')+button('clear','Start again','primary'))
+ if(a==='reset')panel('फेरि खेल्नुहोस्',title,'<p>यो खेलको प्रगति मेटाएर सुरुदेखि खेल्ने हो?</p>',button('resume','रद्द गर्नुहोस्')+button('clear','फेरि सुरु गर्नुहोस्','primary'))
  if(a==='clear'){mode='menu';player=null;try{localStorage.removeItem(gameKey)}catch{}location.reload()}
  if(a.startsWith('end-')){
   const k=a.slice(4);resume()
@@ -1119,9 +1131,9 @@ document.addEventListener('fullscreenchange',()=>all('.full').forEach(b=>b.inner
 all('[data-do="sound"]').forEach(b=>b.innerHTML=icon(mute?'mute':'sound'))
 if(start3D){
  $('field').hidden=false;$('lobby').hidden=true;mode='play'
- document.title=title+' · Tales of Nepal 3D'
+ document.title=title+' · नेपालका कथा · ३डी'
  document.body.classList.toggle('dark',night);document.body.classList.toggle('touch',touch)
- $('tips').innerHTML=touch?'Use the stick to move · Drag to look around':'<kbd>WASD</kbd> Move &nbsp; <kbd>Shift</kbd> Run &nbsp; <kbd>Space</kbd> Jump &nbsp; <kbd>F</kbd> Interact &nbsp; Drag to look'
+ $('tips').innerHTML=touch?'हिँड्न गोलो बटन र हेर्न पर्दा तान्नुहोस्':'<kbd>WASD</kbd> हिँड्ने &nbsp; <kbd>Shift</kbd> दौडने &nbsp; <kbd>Space</kbd> हाम फाल्ने &nbsp; <kbd>F</kbd> काम गर्ने &nbsp; हेर्न माउस तान्नुहोस्'
  state=readSave()||fresh()
  if(!night&&state.stage===5&&!state.slow)state.rings=[]
  try{
@@ -1131,9 +1143,9 @@ if(start3D){
   setInterval(()=>{if(mode==='play')save()},3500)
  }catch(e){
   console.error(e)
-  panel('Graphics unavailable','Could not start 3D','<p>Try a browser with WebGL 2 and hardware acceleration enabled, or play the illustrated edition.</p>',`<a href="illustrated.html${location.hash}">Illustrated edition</a>`+button('home','Back','primary'),false)
+  panel('दृश्य उपलब्ध छैन','३डी खेल खुलेन','<p>WebGL 2 चल्ने ब्राउजर खोल्नुहोस् वा चित्रकथा खेल्नुहोस्।</p>',`<a href="illustrated.html${location.hash}">चित्रकथा संस्करण (अङ्ग्रेजी)</a>`+button('home','फर्कनुहोस्','primary'),false)
  }
 }else{
- all('[data-adventure]').forEach((b,i)=>{let old=readSave('nepal.journey.3.'+(i?'moon':'fire'));if(old&&old.stage)b.firstChild.textContent=old.ending?'View ending':'Continue'})
+ all('[data-adventure]').forEach((b,i)=>{let old=readSave('nepal.journey.3.'+(i?'moon':'fire'));if(old&&old.stage)b.firstChild.textContent=old.ending?'अन्त्य हेर्नुहोस्':'जारी राख्नुहोस्'})
 }
 

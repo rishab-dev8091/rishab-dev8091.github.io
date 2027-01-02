@@ -74,3 +74,34 @@ kbd{font:13px var(--sans);border:1px solid #fff6;background:#1c242a8c;border-rad
 #field #use:active,#field #jump:active{background:#745530}
 .talking #message,.talking #time{display:none}
 @media(max-height:500px){#words{font-size:17px;margin:2px auto 7px}.responses{margin-top:0}#field .responses button{padding:5px 15px;min-height:34px}}
+@font-face{font-family:Katha;src:url(art/SerifDevanagari-Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Lipi;src:url(art/SansDevanagari-Regular.woff) format("woff");font-display:swap}
+:lang(ne):root{--serif:Katha,Valley,serif;--sans:Lipi,Hill,sans-serif}
+html[lang=ne] :is(h1,h2,h2 span,.start,.primary,small,#speaker,#place3,#goal3,#words,.textlink,.minor,#marker span){letter-spacing:normal;line-height:1.43}
+html[lang=ne] .moon h2{font-size:clamp(29px,min(4.55vw,7.3vh),88px)}
+html[lang=ne] .titleblock span{font-size:clamp(19px,1.95vw,32px);margin-top:0}
+html[lang=ne] .start{font-size:17px}
+html[lang=ne] #goal3{font-size:clamp(18px,2vw,30px)}
+html[lang=ne] #medals span{border-right:1px solid #fff5;padding-right:12px;margin-right:4px}
+html[lang=ne] #words{font-size:clamp(20px,2vw,30px);max-width:32em}
+html[lang=ne] #speaker{font-weight:700;font-size:19px}
+html[lang=ne] #field #use{padding-block:10px 6px}
+html[lang=ne] #tips{gap:6px}
+html[lang=ne] .classic{line-height:1.7}
+@media(max-width:760px) and (orientation:portrait){
+ html[lang=ne] .moon h2{font-size:clamp(30px,9.7vw,52px)}
+ html[lang=ne] .sun h2{font-size:clamp(40px,12.6vw,58px)}
+ html[lang=ne] .titleblock{gap:12px;bottom:10%}
+ html[lang=ne] #goal3{font-size:16px;line-height:1.3}
+ html[lang=ne] .mast h1{font-size:20px}
+ html[lang=ne] .tools{gap:6px}
+ html[lang=ne] #words{font-size:19px}
+ html[lang=ne] .start{font-size:15px}
+}
+@media(max-height:550px){
+ html[lang=ne] #words{font-size:16px;margin:2px auto}
+ html[lang=ne] #speaker{font-size:15px}
+ html[lang=ne] .titleblock{gap:8px}
+ html[lang=ne] .titleblock span{font-size:16px}
+ html[lang=ne] .start{font-size:14px}
+}
