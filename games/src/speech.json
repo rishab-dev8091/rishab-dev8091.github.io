@@ -1,0 +1,219 @@
+{
+ "m0": [
+  "maya",
+  "The wind took every flame in the square.",
+  0.0,
+  3.227,
+  "0009d94fffffe9775200000000000021c9002200002ef410aff7111112ffffffdbabccbbb89bb51cffdbba9751000000"
+ ],
+ "m1": [
+  "maya",
+  "Your father always lit the first lamp. Will you do it tonight?",
+  3.647,
+  5.332,
+  "00004ffff311114ffffff40ffffd0009ffffff969a9cf66314659a620000210002000498654444415985333100000000000000000000000000000003898407aba328988510036fffcdccf6000000000"
+ ],
+ "m2": [
+  "maya",
+  "Take water from the fountain to the potter. He'll know what to do.",
+  9.399,
+  4.455,
+  "00016ffc32101a8b4178d4108bcb8310cfeeefa1519decaa710004246f1011ff613478321000000000000000000000000cfffffffffff6c850032427deca78a100000"
+ ],
+ "m3": [
+  "maya",
+  "Good. Now light the four braziers around the square.",
+  14.274,
+  3.977,
+  "0016fffeb851110000000000000000000008fffffdcfffff61310551111dfffff302efffec56299766464b7acddde6016468107fdbabb9630000000"
+ ],
+ "m4": [
+  "maya",
+  "Keep moving. The wind will blow them out if you take too long.",
+  18.671,
+  5.603,
+  "0001efe200cffffff28b875410000000000000000000000000000000000005fa659fffffdcba9a81207a9841059abccdefff97badcaab99731033610068503217a950001003316acccb977787789998751000000"
+ ],
+ "m5": [
+  "maya",
+  "Listen. They're waiting for the temple bell.",
+  24.695,
+  3.199,
+  "0008ef925c4bff930000000000000000000001ffffffbffff50436fffe701727e4333cffb0117ca1179999985000000"
+ ],
+ "m6": [
+  "maya",
+  "Look at them all. Your father would have loved this.",
+  28.314,
+  4.309,
+  "001ffff213c302fffffffeccc820000000000000000000000000000000000000049fff374311ffffff70bc961196383008abfffa110001aba8312345321000000"
+ ],
+ "a0": [
+  "arun",
+  "I'll do it. Where do I start?",
+  0.0,
+  3.02,
+  "0004cffffd974215787541001000000000000000000000015effffff84fb78dcba820111205d95200000000000"
+ ],
+ "a1": [
+  "arun",
+  "Here's your water. Do you remember my father?",
+  3.44,
+  3.51,
+  "0017befea4237cdec957ffffd34421000000000000000000000000000000168bbbff75ffb57eb58fff61002ffeca1598642000000"
+ ],
+ "a2": [
+  "arun",
+  "There's his mark, right under the rim.",
+  7.37,
+  3.148,
+  "00039efffffc42315893111234bec953000000000000000000000000169bfffff75dc6476155434567642111000000"
+ ],
+ "a3": [
+  "arun",
+  "Let's bring the light home.",
+  10.938,
+  2.192,
+  "0004aff70110003befffb65555554698522223effb93010001387533211000000"
+ ],
+ "a4": [
+  "arun",
+  "I'm looking for my sister. Have you seen her?",
+  13.55,
+  3.926,
+  "0016fffcddcffb010998740029befb558dfa512333962322001110000000000000000000000000005a3235acc933433a9778758ffecc853100000"
+ ],
+ "a5": [
+  "arun",
+  "That's her lantern. She must be close.",
+  17.896,
+  3.298,
+  "0009ffe501105cff66ffffb4311013210000000000000000000000000027889bff3220035200016fffb410121111000000"
+ ],
+ "a6": [
+  "arun",
+  "Wait. I can hear her.",
+  21.615,
+  2.383,
+  "002aeff72001210000000000000000000000000deefb345ca84117effa2113630000000"
+ ],
+ "a7": [
+  "arun",
+  "Three winters, and you still draw mountains the same way.",
+  24.418,
+  4.219,
+  "000046678887449a8851224200011110000000000000000265677a953333006ecddd4324affffe45afff942135322111003234439c98943345796411000000"
+ ],
+ "a8": [
+  "arun",
+  "Come on. Let's go home.",
+  29.057,
+  2.283,
+  "0011ab8afe7210000000000000000000000000000004ff33415a9512598521000000"
+ ],
+ "k0": [
+  "kiran",
+  "I do. He taught me everything I know about clay.",
+  0.0,
+  4.361,
+  "00049dff942cffba510000000000000000000000000cf2021fff7007ffffb313ffb7affb00ffeeffffdccdffdc75300000000000242effe2000219deeec4100000"
+ ],
+ "k1": [
+  "kiran",
+  "Here. I saved this lamp for you.",
+  4.781,
+  3.218,
+  "000ffffe61000000000000000000000001bfb2222efff610007fff922213789dfeb76000000000079974333432000000"
+ ],
+ "k2": [
+  "kiran",
+  "You'll need three cotton wicks. Look under the red awnings.",
+  8.419,
+  4.323,
+  "00147ffffffffff300000045cffedb500011e9205cbcb95df82000000000000000000000000000017aff70106effcff52ffa55ffff3813cfd7533221000000000"
+ ],
+ "k3": [
+  "kiran",
+  "Take them back to Maya when you're done.",
+  13.162,
+  3.39,
+  "0001ce6000077654205fff810000069764433211000000000000000000000000000000000245677768cff72cfc85431000000"
+ ],
+ "d0": [
+  "dawa",
+  "A girl with a map? Yes. She crossed that bridge alone.",
+  0.0,
+  4.672,
+  "001b8315fffffffffc89b3da66b9bd40000000000000000000004bfe4122221100000000000000000012367201319fd433200be9201028898521112110244446577420000000"
+ ],
+ "d1": [
+  "dawa",
+  "Take the lantern. Follow the light through the pines.",
+  5.092,
+  4.063,
+  "0001cff60007fddffffc53383100000000000000000000001126fffefffc36fccdfffe942001100000000000135674c80126ecb965321100111000000"
+ ],
+ "d2": [
+  "dawa",
+  "Three shrines guard the cave. Wake them in the right order.",
+  9.574,
+  4.681,
+  "000359fffb945541fffffca754422101ffffffd410065001147665321000000000000000000000000000000000dfff101001b9433346577b844cfdb9110069add37410000000"
+ ],
+ "d3": [
+  "dawa",
+  "First the sun, then the mountain, then the moon.",
+  14.676,
+  3.98,
+  "00000ffff65410ae56664dffc530000000000000000000000007ffeeeffefffc7412142100000000000000000000012bc86774f98affc9531000000"
+ ],
+ "l0": [
+  "luma",
+  "If you can hear me, follow the blue fire.",
+  0.0,
+  3.366,
+  "002cf8011dff101975421117abb96865432210000000000000000dfffd7aba8305c42077ddefed9211efffedeb7421000000"
+ ],
+ "l1": [
+  "luma",
+  "Jump across the water. The stones will hold.",
+  3.786,
+  3.679,
+  "0002eff9400ff10116fffe44520cc447cfff17521000000000000000000002b735550bffffea9865222139b83111efffff731100000000"
+ ],
+ "l2": [
+  "luma",
+  "Find the three wheels. Turn them until the moons face you.",
+  7.885,
+  4.698,
+  "0003ffffffc99aaa529c310169efffffb643adddcffa73111332210000000000024ffffeffcbff9321100000477323a953b96567abbba99a8232110eff841333323322100000"
+ ],
+ "l3": [
+  "luma",
+  "You found me! I left a trail, but the snow came so fast.",
+  13.004,
+  5.32,
+  "001bf72007fffffa7872367775421000000000000000000002acf78fff7000079302219ffca9cdc85210000000000000009500484343439bacda300046665532222dee40006efffc741111110000000"
+ ],
+ "l4": [
+  "luma",
+  "Some things never change. Look, I finished the map.",
+  18.743,
+  4.061,
+  "00024efb850497653247842661022467776432100000000000000000000000002affe000000000000000002db6000ba979431108b89ffff8000000000"
+ ],
+ "l5": [
+  "luma",
+  "Should we share it, or keep this valley a secret?",
+  23.224,
+  4.281,
+  "00012276232565245639bfdcb9aa7200000000000000000000000000bdda0001109d800001aa72222326ffcffe87544331025322232860001242000010000000"
+ ],
+ "l6": [
+  "luma",
+  "I missed you, little brother.",
+  27.926,
+  2.4,
+  "0029aaaabcfffb24552012678543210000000000045446ba6a6100affff3874210000000"
+ ]
+}

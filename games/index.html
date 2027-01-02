@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a141a">
-<meta name="description" content="Play two illustrated adventures through Nepal. Restore the festival of lamps in medieval Kathmandu, or follow a lost cartographer into a moonlit valley.">
+<meta name="description" content="Play two 3D adventures through Nepal. Restore the festival of lamps in medieval Kathmandu, or follow a lost cartographer into a moonlit valley.">
 <meta property="og:title" content="Tales of Nepal · Two playable adventures">
 <meta property="og:image" content="https://rishab-dev8091.github.io/games/art/day.webp">
 <title>Tales of Nepal · Rishab Dev</title>
 <link rel="icon" type="image/svg+xml" href="art/crest.svg">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="journey.css">
 </head>
 <body>
 <main id="lobby">
@@ -17,7 +18,7 @@
 <h1><img alt="" src="art/crest.svg">Tales of Nepal</h1>
 <div class="tools">
 <button data-do="guide" aria-label="How to play" class="guide"><i data-icon="book"></i><span>How to play</span></button>
-<button data-do="sound" class="round" aria-label="Turn sound on"></button>
+<button data-do="sound" class="round" aria-label="Toggle sound"></button>
 <button data-do="full" class="round full" aria-label="Full screen"><i data-icon="full"></i></button>
 </div>
 </header>
@@ -25,43 +26,40 @@
 <div class="backdrop"></div>
 <div class="titleblock">
 <h2 id="dtitle">Kathmandu<span>700 years ago</span></h2>
-<a href="#kathmandu" class="start" data-adventure="0"><b>Play game</b><i data-icon="arrow"></i></a>
+<a href="#kathmandu" class="start" data-adventure="0"><b>Play in 3D</b><i data-icon="arrow"></i></a>
 </div>
 </section>
 <section class="portal moon" aria-labelledby="ntitle">
 <div class="backdrop"></div>
 <div class="titleblock">
 <h2 id="ntitle">Forgotten Secrets<span>of Nepal</span></h2>
-<a href="#secrets" class="start" data-adventure="1"><b>Play game</b><i data-icon="arrow"></i></a>
+<a href="#secrets" class="start" data-adventure="1"><b>Play in 3D</b><i data-icon="arrow"></i></a>
 </div>
 </section>
 <div class="seam" aria-hidden="true"><div id="compass"></div></div>
-</main>
-<main id="play" hidden>
-<header class="hud">
-<button data-do="menu" aria-label="Game menu" title="Game menu" class="round"><i data-icon="menu"></i></button>
-<div class="location"><small id="zone"></small><h1 id="place" tabindex="-1"></h1></div>
-<div class="tools">
-<button data-do="hint" aria-label="Hint" class="guide"><i data-icon="idea"></i><span>Hint</span></button>
-<button data-do="sound" class="round" aria-label="Turn sound on"></button>
-<button data-do="full" class="round full" aria-label="Full screen"><i data-icon="full"></i></button>
+<a class="classic" href="illustrated.html">Illustrated edition</a></main>
+
+<div id="field" hidden>
+  <canvas id="world3d" tabindex="0" aria-label="3D game"></canvas>
+  <header id="ui">
+    <button class="round" data-do="pause" aria-label="Pause game"><i data-icon="menu"></i></button>
+    <div class="quest"><small id="place3"></small><div id="goal3"></div></div>
+    <div class="tools">
+      <button data-do="atlas" class="round" title="Map (M)" aria-label="World map"><i data-icon="map"></i></button>
+      <button data-do="sound" class="round" aria-label="Toggle sound"></button>
+      <button data-do="full" class="round full" aria-label="Full screen"><i data-icon="full"></i></button>
+    </div>
+  </header>
+  <div id="marker"><b></b><span></span></div>
+  <div id="medals"></div><div id="time"></div>
+  <div id="message" role="status"></div>
+  <div id="pad"><div id="stick"><b></b></div><button id="jump" aria-label="Jump" data-icon="jump"></button></div>
+  <button id="use" data-do="use" hidden></button>
+  <div id="tips"></div>
+  <section id="speech" hidden><div id="speaker"></div><div id="words" aria-live="polite"></div><div id="progress"></div>
+   <div class="responses"><button data-do="repeat">Replay</button><button data-do="skip">Next →</button></div></section>
+  <div id="black"></div>
 </div>
-</header>
-<div id="view"><div id="world">
-<img id="scene" alt="" draggable="false">
-<div id="shades"></div><div id="spots"></div><div id="relics"></div>
-</div></div>
-<button id="panLeft" aria-label="Look left" data-do="left" hidden><i data-icon="arrow"></i></button>
-<button id="panRight" aria-label="Look right" data-do="right" hidden><i data-icon="arrow"></i></button>
-<button id="goal" aria-live="polite" data-do="ending" disabled></button>
-<footer>
-<button data-do="map"><i data-icon="map"></i>Map</button>
-<div id="inventory"></div>
-<button data-do="journal"><i data-icon="book"></i>Journal</button>
-</footer>
-</main>
-<canvas id="dust" aria-hidden="true"></canvas>
 <dialog id="dialog" aria-labelledby="heading"><div id="paper"></div></dialog>
-<script src="game.js"></script>
-</body>
-</html>
+<script src="expedition.js"></script>
+</body></html>

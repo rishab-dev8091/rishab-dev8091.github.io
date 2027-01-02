@@ -1,0 +1,76 @@
+html,body{overflow:hidden;touch-action:manipulation}
+.classic{position:absolute;bottom:max(11px,2.3vh);left:50%;transform:translateX(-50%);color:#e6dac5;font-size:14px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;z-index:2}
+.classic:active{transform:translateX(-50%)}
+body:has(#field[hidden]){overflow:auto}
+#field,#world3d{position:absolute;inset:0;height:100%;width:100%;user-select:none;touch-action:none;-webkit-user-select:none;overflow:hidden}
+#world3d{display:block;outline:none;cursor:grab}
+#world3d:active{cursor:grabbing}
+#ui{display:flex;position:absolute;inset:0 0 auto;gap:17px;align-items:center;padding:max(21px,env(safe-area-inset-top)) var(--pad) 48px;pointer-events:none;background:linear-gradient(#08131eb3,transparent);text-shadow:0 1px 6px #05090ecc}
+#field button{background:#08141d94;color:#fff4da;border-color:#fff2ce70;backdrop-filter:blur(9px)}
+#field button:hover{background:#152531e8}
+#ui .tools{margin-left:auto}
+.quest{pointer-events:none}
+#goal3{font:700 clamp(23px,2.45vw,36px)/1.13 var(--serif);letter-spacing:-.025em}
+#place3{font-size:13px;text-shadow:0 1px 4px black}
+#marker,#medals,#message,#time,#tips,#use{position:absolute;pointer-events:none;text-shadow:0 1px 4px #0009}
+#marker{left:0;top:0;text-align:center;filter:drop-shadow(0 2px 3px #1514149d)}
+#marker b{display:block;color:#ffe196;font:26px/1.1 Georgia;paint-order:stroke fill;-webkit-text-stroke:2px #6b330c}
+#marker span{font-size:15px;letter-spacing:.04em;color:white}
+#marker span:empty{display:none}
+#medals,#tips,#use,#message,#time{background:#091622ab;border:1px solid #ffe7ac55;backdrop-filter:blur(8px);border-radius:28px;display:flex;align-items:center;gap:8px;padding:8px 17px;bottom:max(23px,env(safe-area-inset-bottom));font-size:15px}
+#medals{left:var(--pad);color:var(--gold)}
+#time{right:var(--pad);color:#ffde88;font-size:21px}
+#time:empty{display:none}
+#message,#tips,#field #use{left:50%;transform:translateX(-50%);max-width:93%;width:max-content;text-align:center}
+#field #use{bottom:15%;color:#fff3c8;border:1px solid #ffd599;pointer-events:auto;font-size:18px;min-height:50px;padding:10px 24px;box-shadow:0 4px 19px #0005;background:#101820de}
+#message{opacity:0;bottom:auto;top:16%;transition:opacity .25s}
+#message.on{opacity:1}
+kbd{font:13px var(--sans);border:1px solid #fff6;background:#1c242a8c;border-radius:5px;color:white;padding:2px 6px;letter-spacing:.04em}
+#pad{display:none}
+.touch #pad{display:block}
+#stick,#jump{position:absolute;bottom:max(6.5vh,env(safe-area-inset-bottom));border-radius:50%;touch-action:none;pointer-events:auto}
+#stick{width:clamp(94px,26vw,142px);aspect-ratio:1;left:var(--pad);background:#050c1933;border:1.5px solid #fff8;display:grid;place-items:center;box-shadow:inset 0 1px 16px #0003}
+#stick b{width:40%;aspect-ratio:1;border-radius:50%;background:linear-gradient(#fffce2e6,#dfd6c687);border:1px solid white;box-shadow:0 3px 12px #15131a69}
+#jump{width:65px;height:65px;right:var(--pad);font:34px var(--sans)}
+.touch #medals,.touch #time{bottom:auto;top:max(86px,calc(env(safe-area-inset-top) + 65px));font-size:14px;padding:5px 12px}
+.touch #tips{bottom:23%;font-size:14px}
+.touch #field #use{bottom:calc(7vh + 72px);right:var(--pad);left:auto;transform:none}
+.touch #message{top:23%}
+#speech{position:absolute;bottom:0;left:0;width:100%;background:linear-gradient(transparent,#07121bcc 33%,#050c13ed);padding:55px 16px max(19px,env(safe-area-inset-bottom));text-align:center;pointer-events:none}
+#speaker{color:var(--accent);font-size:16px;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 6px black}
+#words{margin:8px auto 16px;font-size:clamp(21px,2vw,31px);max-width:38em;text-shadow:0 2px 4px black;line-height:1.27;text-wrap:balance;color:white}
+#progress{background:var(--accent);height:2px;margin:auto;width:min(75%,460px);transform-origin:left}
+.responses{display:flex;gap:14px;justify-content:center;margin-top:10px}
+#field .responses button{pointer-events:auto;border:0;padding:7px 15px;font-size:15px;background:transparent;min-height:40px;border-radius:6px}
+.talking #pad,.talking #tips,.talking #use,.talking #medals,.talking #marker,.talking #ui>button,.talking [data-do=atlas],.talking .quest{display:none}
+.talking #ui{padding-top:max(12px,env(safe-area-inset-top))}
+.talking #world3d{cursor:default}
+#dialog{touch-action:pan-y}
+.plan{width:100%;height:min(34vh,290px);background:#101921;border:1px solid var(--border);border-radius:6px}
+#paper p+p{margin-top:10px}
+#paper .actions{gap:8px}
+@media(max-width:760px){
+ #ui{padding: max(14px,env(safe-area-inset-top)) 14px 27px;gap:9px;align-items:start}
+ #ui .tools{gap:6px}#place3{font-size:10px}
+ #goal3{font-size:21px;max-width:240px;line-height:1.06}
+ #ui .round{width:37px;height:37px;flex-shrink:0}
+ #ui .full{display:none}
+ #message{font-size:15px}#tips{font-size:12px;flex-wrap:wrap}
+ #speech{padding-top:40px}#speaker{font-size:13px}#words{font-size:21px}
+ .classic{font-size:12px;bottom:6px}
+}
+@media(max-height:550px){
+ #ui{padding:max(8px,env(safe-area-inset-top)) var(--pad) 27px}
+ #place3{font-size:10px}#goal3{font-size:21px}
+ .touch #medals,.touch #time{top:59px}
+ #speech{padding:25px 15px 6px}#words{font-size:19px;margin:4px auto 10px}
+ #speaker{font-size:13px}.responses{margin-top:2px}
+ #stick{width:92px}#jump{width:54px;height:54px}
+ .touch #field #use{bottom:calc(6.5vh + 61px)}
+ .touch #tips{bottom:4%}.classic{left:auto;right:15px;bottom:5px;transform:none}
+}
+#jump svg{width:51%;height:51%;stroke-width:2.2}
+#field .responses button:hover{background:#fff2}
+#field #use:active,#field #jump:active{background:#745530}
+.talking #message,.talking #time{display:none}
+@media(max-height:500px){#words{font-size:17px;margin:2px auto 7px}.responses{margin-top:0}#field .responses button{padding:5px 15px;min-height:34px}}
